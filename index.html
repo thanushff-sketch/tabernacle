@@ -1,0 +1,1427 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Tabernacle Study</title></head><body style="margin:0">
+<title>Tabernacle Study</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Noto+Serif+Telugu:wght@400;600&display=swap">
+<style>
+/* Layout: full-bleed 3D stage first, then glass panels on a deep blue sky. Gold for the title, white for sub-headings. */
+:root{
+  --bg:#071a52; --surface:rgba(20,56,150,.38); --ink:#f4f1e6; --muted:#b9cbf0; --line:rgba(150,185,255,.26);
+  --gold:#e3bd5a; --gold-soft:rgba(227,189,90,.16);
+  --blue:#9ec0ff; --purple:#c9a8f0; --scarlet:#ff9486; --bronze:#d9a46c;
+  --night:rgba(4,14,48,.82); --on-night:#f4f1e6;
+  --display:"Cinzel","Trajan Pro",Georgia,serif;
+  --body:"EB Garamond","Noto Serif Telugu",Georgia,serif;
+  --te:"Noto Serif Telugu","EB Garamond",serif;
+  --mono:"Cinzel",Georgia,serif;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--body);font-size:18px;line-height:1.6}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--night)}
+.wrap{max-width:1100px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+h1,h2,h3{font-family:var(--display);font-weight:400;text-wrap:balance;line-height:1.15;margin:0}
+html[lang="te"] h1,html[lang="te"] h2,html[lang="te"] h3{font-family:var(--te);font-weight:600}
+a{color:var(--blue)}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.mono{font-family:var(--mono);font-size:.78em;letter-spacing:.02em}
+.eyebrow{font-family:var(--mono);font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--gold)}
+.threads{height:6px;background:linear-gradient(90deg,var(--blue) 0 33.3%,var(--purple) 33.3% 66.6%,var(--scarlet) 66.6%);border-radius:3px}
+
+/* top bar */
+.bar{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:var(--night);color:var(--on-night)}
+.bar .wrap{display:flex;align-items:center;gap:14px;min-height:58px;flex-wrap:wrap;padding-block:8px}
+.brand{font-family:var(--display);font-size:20px;letter-spacing:.06em;background:none;border:0;padding:0;color:var(--on-night);display:flex;align-items:center;gap:10px}
+.brand svg{flex:none}
+.nav{display:flex;gap:4px;flex-wrap:wrap;margin-left:auto}
+.nav button{background:none;border:0;color:var(--on-night);opacity:.8;padding:6px 10px;border-radius:6px;font-size:15px}
+.nav button:hover{opacity:1;background:rgba(255,255,255,.08)}
+.lang{display:flex;border:1px solid rgba(239,233,216,.35);border-radius:999px;overflow:hidden}
+.lang button{background:none;border:0;color:var(--on-night);padding:4px 12px;font-size:14px}
+.lang button[aria-pressed="true"]{background:#d9b54a;color:#161427}
+
+/* hero */
+.hero{background:var(--night);color:var(--on-night);position:relative;overflow:hidden}
+.hero canvas{position:absolute;inset:0;width:100%;height:100%;opacity:.55}
+.hero .wrap{position:relative;padding-block:72px 56px;display:grid;grid-template-columns:1.2fr .8fr;gap:40px;align-items:center}
+.hero h1{font-size:clamp(40px,7vw,78px);letter-spacing:.04em}
+.hero h1 small{display:block;font-size:.34em;letter-spacing:.24em;color:#d9b54a;margin-bottom:14px}
+.hero p{max-width:58ch;color:#d8d2c2;font-size:19px}
+.hero .verse{font-style:italic;border-left:3px solid #d9b54a;padding-left:16px;margin-top:22px;color:#efe9d8}
+.hero .verse .mono{display:block;font-style:normal;color:#d9b54a;margin-top:4px}
+.cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+.btn{border:1px solid #d9b54a;background:#d9b54a;color:#161427;padding:10px 18px;border-radius:999px;font-size:16px}
+.btn.ghost{background:transparent;color:#efe9d8}
+.stats{display:grid;grid-template-columns:repeat(2,1fr);gap:1px;background:rgba(217,181,74,.3);border:1px solid rgba(217,181,74,.3);border-radius:14px;overflow:hidden}
+.stats div{background:rgba(22,20,39,.85);padding:18px}
+.stats b{display:block;font-family:var(--display);font-size:40px;color:#d9b54a;font-weight:400;font-variant-numeric:tabular-nums}
+.stats span{font-size:14px;color:#cfc8b6}
+
+section.block{padding-block:64px}
+.sec-head{display:flex;justify-content:space-between;align-items:end;gap:16px;flex-wrap:wrap;margin-bottom:26px}
+.sec-head h2{font-size:clamp(30px,4vw,44px)}
+.sec-head p{margin:6px 0 0;color:var(--muted);max-width:60ch}
+
+/* goals */
+.goals{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;counter-reset:g}
+.goal{padding:18px 0;border-top:1px solid var(--line)}
+.goal .mono{color:var(--gold)}
+.goal p{margin:6px 0 0}
+.te-intro{font-family:var(--te);font-size:17px;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:18px 20px;margin-top:26px}
+
+/* plan */
+.plan-grid{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:24px;align-items:start}
+.plan-box{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:12px;overflow-x:auto}
+.plan-box svg{display:block;width:100%;min-width:560px;height:auto}
+.hs{cursor:pointer;transition:filter .2s}
+.hs:hover,.hs.on{filter:drop-shadow(0 0 6px var(--gold))}
+.hs.on > *{stroke:var(--gold);stroke-width:3}
+.plan-info{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:22px;position:sticky;top:80px}
+.plan-info h3{font-size:28px;margin:6px 0 8px}
+.plan-info .facts{display:grid;grid-template-columns:auto 1fr;gap:4px 14px;margin:14px 0;font-size:15px}
+.plan-info .facts dt{color:var(--muted);font-family:var(--mono);font-size:12px;text-transform:uppercase;letter-spacing:.08em;padding-top:3px}
+.plan-info .facts dd{margin:0}
+.walk{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.chip{border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:6px 14px;font-size:15px}
+.chip.gold{border-color:var(--gold);color:var(--gold)}
+.steps{display:flex;gap:6px;margin-top:14px;flex-wrap:wrap}
+.steps i{width:22px;height:4px;border-radius:2px;background:var(--line)}
+.steps i.on{background:var(--gold)}
+
+/* roadmap */
+.tools{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin-bottom:20px}
+.search{flex:1;min-width:220px;border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:999px;padding:10px 18px;font:inherit;font-size:16px}
+.progress{font-family:var(--mono);font-size:13px;color:var(--muted)}
+.progress b{color:var(--gold)}
+.parts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.part{position:relative;text-align:left;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:20px;display:flex;flex-direction:column;gap:8px;transition:transform .2s,border-color .2s}
+.part:hover{transform:translateY(-2px);border-color:var(--gold)}
+.part .num{font-family:var(--display);font-size:46px;line-height:1;color:var(--gold);opacity:.9}
+.part h3{font-size:22px}
+.part .te{font-family:var(--te);font-size:15px;color:var(--muted)}
+.part .meta{margin-top:auto;display:flex;justify-content:space-between;font-family:var(--mono);font-size:12px;color:var(--muted)}
+.bar-p{height:3px;background:var(--line);border-radius:2px;overflow:hidden}
+.bar-p i{display:block;height:100%;background:var(--gold)}
+.results{display:grid;gap:8px}
+.result{display:flex;gap:14px;align-items:baseline;text-align:left;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:12px 16px}
+.result .mono{color:var(--gold);min-width:3ch}
+
+/* method */
+.method{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.method div{background:var(--surface);padding:18px}
+.method h3{font-size:19px;margin:6px 0 4px}
+.method p{margin:0;font-size:15px;color:var(--muted)}
+.distinct{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:22px}
+.distinct div{padding:18px;border-radius:12px;border:1px solid var(--line);background:var(--surface)}
+.distinct div:nth-child(1){border-top:4px solid var(--blue)}
+.distinct div:nth-child(2){border-top:4px solid var(--purple)}
+.distinct div:nth-child(3){border-top:4px solid var(--scarlet)}
+.distinct h3{font-size:19px;margin-bottom:6px}
+.distinct p{margin:0;font-size:15px;color:var(--muted)}
+.callout{margin-top:18px;font-style:italic;color:var(--muted)}
+
+/* camp */
+.camp-wrap{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:24px;align-items:center}
+.camp-box{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:12px;overflow-x:auto}
+.camp-box svg{width:100%;min-width:420px;height:auto;display:block}
+.tribe{cursor:pointer}
+.tribe:hover rect,.tribe.on rect{stroke:var(--gold);stroke-width:3}
+.camp-info{font-size:16px}
+.camp-info table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;font-size:15px;margin-top:12px}
+.camp-info td{padding:6px 4px;border-bottom:1px solid var(--line)}
+.camp-info td:last-child{text-align:right;font-family:var(--mono);font-size:13px}
+
+/* part & topic views */
+.crumbs{font-family:var(--mono);font-size:13px;color:var(--muted);display:flex;gap:8px;flex-wrap:wrap;padding-top:28px}
+.crumbs button{background:none;border:0;padding:0;color:var(--blue);font-family:inherit;font-size:inherit}
+.view-head{padding-block:18px 26px;display:grid;gap:10px}
+.view-head h1{font-size:clamp(34px,5vw,56px)}
+.view-head .te{font-family:var(--te);color:var(--muted);font-size:19px}
+.picture{border:1px dashed var(--gold);border-radius:14px;background:repeating-linear-gradient(135deg,transparent 0 14px,var(--gold-soft) 14px 15px),var(--surface);aspect-ratio:16/7;max-width:100%;display:grid;place-items:center;text-align:center;padding:20px;color:var(--muted)}
+.picture b{display:block;font-family:var(--display);font-weight:400;font-size:22px;color:var(--ink)}
+.topics{display:grid;gap:10px;margin-top:26px}
+.topic-row{display:grid;grid-template-columns:3.5rem minmax(0,1fr) auto;gap:14px;align-items:center;text-align:left;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:14px 18px}
+.topic-row:hover{border-color:var(--gold)}
+.topic-row .n{font-family:var(--display);font-size:28px;color:var(--gold)}
+.topic-row .t{font-size:19px}
+.topic-row .t small{display:block;font-family:var(--te);font-size:14px;color:var(--muted)}
+.topic-row .refs{font-family:var(--mono);font-size:12px;color:var(--muted);text-align:right}
+.done-dot{display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--gold);margin-left:8px;vertical-align:middle}
+
+.topic-grid{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:30px;align-items:start;padding-bottom:40px}
+.side{position:sticky;top:80px;display:grid;gap:14px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:18px}
+.card h3{font-size:18px;margin-bottom:8px}
+.refs-list{display:flex;flex-wrap:wrap;gap:6px}
+.ref{font-family:var(--mono);font-size:13px;border:1px solid var(--line);border-radius:6px;padding:3px 8px;background:var(--bg)}
+.facts2{display:grid;gap:6px;font-size:15px}
+.facts2 div{display:flex;justify-content:space-between;gap:10px;border-bottom:1px solid var(--line);padding-bottom:6px}
+.facts2 span:first-child{color:var(--muted)}
+.facts2 span:last-child{text-align:right}
+.acc{border:1px solid var(--line);border-radius:12px;background:var(--surface);margin-top:10px;overflow:hidden}
+.acc summary{list-style:none;display:flex;gap:14px;align-items:center;padding:14px 18px;cursor:pointer}
+.acc summary::-webkit-details-marker{display:none}
+.acc summary .mono{color:var(--gold);width:2ch}
+.acc summary b{font-weight:600;flex:1}
+.acc summary em{font-size:14px;color:var(--muted);font-style:normal}
+.acc[open] summary{border-bottom:1px solid var(--line)}
+.acc .body{padding:16px 18px}
+.pending{color:var(--muted);font-style:italic}
+textarea{width:100%;min-height:130px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);font:inherit;font-size:16px;padding:12px}
+.toggle-done{width:100%;border:1px solid var(--gold);background:transparent;color:var(--gold);border-radius:999px;padding:10px}
+.toggle-done[aria-pressed="true"]{background:var(--gold);color:var(--surface)}
+.pager{display:flex;justify-content:space-between;gap:12px;margin-top:28px;flex-wrap:wrap}
+.pager button{border:1px solid var(--line);background:var(--surface);border-radius:12px;padding:12px 16px;text-align:left;max-width:48%;min-width:0}
+.pager small{display:block;font-family:var(--mono);font-size:11px;color:var(--muted);letter-spacing:.08em;text-transform:uppercase}
+
+footer{background:var(--night);color:#cfc8b6;padding-block:36px;margin-top:40px;font-size:15px}
+footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+
+@media (max-width:900px){
+  .hero .wrap,.plan-grid,.camp-wrap,.topic-grid{grid-template-columns:1fr}
+  .parts{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .method{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .plan-info,.side{position:static}
+}
+@media (max-width:600px){
+  body{font-size:17px}
+  .parts,.goals,.distinct,.method{grid-template-columns:1fr}
+  .nav{width:100%;margin-left:0;order:3}
+  .topic-row{grid-template-columns:2.6rem minmax(0,1fr)}
+  .topic-row .refs{display:none}
+  .pager button{max-width:100%;width:100%}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+
+/* ===== Blue glass theme, gold and white type ===== */
+body{font-size:19px;background:linear-gradient(180deg,#040c28 0%,#0a2260 45%,#143f9c 100%) fixed;color:var(--ink)}
+.bg{position:fixed;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(180deg,#030a24 0%,#09205e 50%,#1546a4 100%)}
+.bg svg{width:100%;height:100%;display:block}
+h1,h2,h3{letter-spacing:.03em}
+.sec-head h2{color:#fff;font-weight:500;letter-spacing:.06em;text-transform:uppercase;font-size:clamp(24px,3.3vw,36px)}
+.sec-head p{color:var(--muted)}
+.eyebrow,.kicker{font-family:var(--display);font-size:12px;letter-spacing:.28em;text-transform:uppercase}
+.eyebrow{color:var(--gold)}
+.bar{background:rgba(5,18,60,.78);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid rgba(227,189,90,.28)}
+.brand{font-family:var(--display);letter-spacing:.14em;text-transform:uppercase;font-size:17px;color:#f3d77a}
+.nav button{font-family:var(--display);font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:#fff}
+.nav .ref-mini{border:1px solid rgba(227,189,90,.5);border-radius:999px;color:#f3d77a}
+.lang button[aria-pressed="true"]{background:var(--gold);color:#07163a}
+.btn{background:var(--gold);color:#07163a;border-color:var(--gold);font-family:var(--display);font-size:13px;letter-spacing:.12em;text-transform:uppercase}
+.btn.ghost{background:rgba(10,36,110,.4);color:#fff;border-color:rgba(255,255,255,.55)}
+.part,.plan-box,.plan-info,.camp-box,.card,.topic-row,.acc,.result,.te-intro,.method,.distinct div,.quiz{background:var(--surface);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+.method div{background:transparent}
+.method{background:rgba(143,180,255,.2)}
+.part h3,.topic-row .t,.result{color:#fff}
+.part h3{font-weight:500;letter-spacing:.05em;font-size:19px}
+.part .num{font-family:var(--display);color:var(--gold)}
+.topic-row .n{color:var(--gold)}
+.search{background:rgba(6,22,70,.7);color:#fff;border-color:rgba(143,180,255,.4)}
+.search::placeholder{color:#a9bce6}
+textarea{background:rgba(6,22,70,.7);color:#fff}
+.picture{display:none}
+.chip{background:rgba(10,36,110,.45);color:#fff}
+.chip.gold{color:#f3d77a;border-color:var(--gold)}
+.plan-info h3,.view-head h1{color:#f3d77a;font-weight:500;letter-spacing:.05em}
+.view-head h1{font-size:clamp(28px,4.4vw,48px);text-transform:uppercase}
+footer{background:rgba(3,10,34,.85)}
+
+/* ===== 3D stage ===== */
+.stage{position:relative;height:min(92vh,900px);height:min(92svh,900px);min-height:640px;overflow:hidden;background:#0b2166;isolation:isolate;border-bottom:1px solid rgba(227,189,90,.4)}
+.stage-canvas{position:absolute;inset:0}
+.stage-canvas canvas{display:block;width:100%;height:100%;cursor:grab}
+.stage-canvas canvas:active{cursor:grabbing}
+.stage-shade{position:absolute;inset:0;pointer-events:none;background:radial-gradient(120% 90% at 50% 40%,rgba(8,30,100,0) 45%,rgba(4,14,52,.55) 100%),linear-gradient(180deg,rgba(5,18,66,.35),rgba(5,18,66,0) 30%,rgba(5,18,66,0) 70%,rgba(4,12,44,.75))}
+.stage.nogl .stage-canvas{background:radial-gradient(60% 50% at 70% 60%,rgba(255,170,70,.35),transparent 70%),linear-gradient(180deg,#071a58,#1a4aa8)}
+.stage-title{position:absolute;left:max(16px,env(safe-area-inset-left,0px));top:26px;max-width:min(520px,calc(100% - 32px));padding:20px 26px 18px;border-radius:18px;background:linear-gradient(135deg,rgba(14,48,140,.6),rgba(6,22,70,.55));backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border:1px solid rgba(227,189,90,.4);box-shadow:0 20px 60px rgba(0,10,50,.45);transition:opacity .7s,transform .7s;z-index:3}
+.stage.focus .stage-title,.stage.diving .stage-title{opacity:0;transform:translateY(-14px);pointer-events:none}
+.stage-title .kicker{color:#fff;opacity:.9}
+.gold-title{margin:10px 0 0;font-family:var(--display);font-weight:700;font-size:clamp(28px,4.2vw,52px);line-height:1.08;letter-spacing:.07em;text-transform:uppercase;color:#d4af37;background:linear-gradient(180deg,#fff0a8 0%,#e6c350 38%,#c9a227 62%,#8f6b10 100%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;filter:drop-shadow(0 2px 10px rgba(0,0,0,.45))}
+html[lang="te"] .gold-title{font-family:var(--te);text-transform:none;letter-spacing:.02em;line-height:1.25}
+.sub{margin:16px 0 0;font-family:var(--display);font-weight:500;font-size:clamp(13px,1.6vw,19px);letter-spacing:.24em;text-transform:uppercase;color:#fff;line-height:1.5}
+html[lang="te"] .sub{font-family:var(--te);text-transform:none;letter-spacing:.04em}
+.tag{margin:8px 0 0;font-style:italic;font-size:clamp(16px,1.6vw,21px);color:#fff;opacity:.95}
+.orn{display:flex;align-items:center;gap:10px;margin:16px 0 12px}
+.orn i{height:1px;flex:1;background:linear-gradient(90deg,transparent,var(--gold))}
+.orn i:last-child{background:linear-gradient(270deg,transparent,var(--gold))}
+.orn b{width:9px;height:9px;transform:rotate(45deg);background:var(--gold)}
+.hint{margin:0 0 4px;font-size:16px;color:#d6e2ff}
+.stage-title .cta{margin-top:14px}
+
+.markers{position:absolute;inset:0;pointer-events:none;overflow:hidden;z-index:2}
+.mk{position:absolute;left:0;top:0;width:0;height:0;padding:0;border:0;background:none;pointer-events:auto;transition:opacity .35s;will-change:transform}
+.mk i{position:absolute;left:-17px;top:-17px;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font:700 14px var(--display);font-style:normal;color:#07163a;background:radial-gradient(circle at 35% 30%,#fff2b0,#d4af37 70%);border:2px solid #fff6cf;box-shadow:0 0 16px rgba(255,214,102,.8)}
+.mk i::after{content:"";position:absolute;inset:-6px;border-radius:50%;border:2px solid rgba(255,226,140,.8);animation:ring 2.2s ease-out infinite}
+@keyframes ring{0%{transform:scale(.8);opacity:.9}100%{transform:scale(1.7);opacity:0}}
+.mk.in i{background:radial-gradient(circle at 35% 30%,#fff,#bcd2ff 70%);box-shadow:0 0 16px rgba(160,200,255,.9)}
+.mk span{position:absolute;left:24px;top:-14px;white-space:nowrap;padding:5px 12px;border-radius:999px;background:rgba(6,22,70,.88);border:1px solid rgba(227,189,90,.6);font:500 11px var(--display);letter-spacing:.12em;text-transform:uppercase;color:#fff;opacity:0;transform:translateX(-6px);transition:.2s;pointer-events:none}
+.mk:hover span,.mk:focus-visible span{opacity:1;transform:none}
+.mk:hover{z-index:5}
+.mk.off{opacity:0;pointer-events:none;visibility:hidden}
+
+.stage-tools{position:absolute;left:max(16px,env(safe-area-inset-left,0px));bottom:84px;display:flex;gap:10px;align-items:flex-end;z-index:3;flex-wrap:wrap;transition:opacity .5s}
+.stage.diving .stage-tools{opacity:.3}
+.tool{background:rgba(6,22,70,.72);backdrop-filter:blur(8px);color:#fff;border:1px solid rgba(227,189,90,.5);border-radius:999px;padding:9px 16px;font:500 12px var(--display);letter-spacing:.1em;text-transform:uppercase}
+.tool[aria-pressed="true"]{background:var(--gold);color:#07163a}
+.tool span{margin-right:4px}
+.ref-icon{position:relative;width:60px;height:60px;border-radius:50%;border:2px solid var(--gold);background:rgba(6,22,70,.8);padding:0;overflow:visible;box-shadow:0 6px 20px rgba(0,0,0,.4)}
+.ref-icon img,.ref-icon .ph{position:absolute;inset:0;width:100%;height:100%;border-radius:50%;object-fit:cover;display:grid;place-items:center;color:var(--gold);font-size:24px}
+.ref-icon em{position:absolute;left:50%;top:100%;transform:translate(-50%,4px);font:500 10px var(--display);font-style:normal;letter-spacing:.14em;text-transform:uppercase;color:#fff;white-space:nowrap}
+.ref-icon:hover{transform:scale(1.06)}
+
+.chips{position:absolute;left:0;right:0;bottom:0;display:flex;gap:8px;overflow-x:auto;padding:30px max(16px,env(safe-area-inset-right,0px)) 14px max(16px,env(safe-area-inset-left,0px));background:linear-gradient(180deg,transparent,rgba(3,10,38,.88));z-index:3;scrollbar-width:thin}
+.chip3{flex:none;display:flex;align-items:center;gap:8px;padding:6px 14px 6px 6px;border-radius:999px;background:rgba(8,28,84,.78);border:1px solid rgba(143,180,255,.4);color:#fff;font:500 12px var(--display);letter-spacing:.08em;text-transform:uppercase;white-space:nowrap}
+.chip3 b{width:24px;height:24px;border-radius:50%;display:grid;place-items:center;background:var(--gold);color:#07163a;font-size:12px}
+.chip3:hover{border-color:var(--gold)}
+.chip3.on{background:var(--gold);color:#07163a}
+.chip3.on b{background:#07163a;color:var(--gold)}
+
+.dive-fx{position:absolute;inset:0;pointer-events:none;opacity:0;z-index:4;background:radial-gradient(circle at 50% 50%,rgba(255,236,170,.0) 25%,rgba(8,36,130,.8) 100%)}
+.dive-fx.go{animation:dive 2s ease-in-out}
+@keyframes dive{0%{opacity:0;transform:scale(1.6)}45%{opacity:1;transform:scale(1)}100%{opacity:0;transform:scale(.92)}}
+
+.panel{position:absolute;right:16px;top:16px;bottom:74px;width:min(450px,calc(100% - 32px));overflow:auto;padding:24px 24px 20px;border-radius:20px;background:rgba(5,20,66,.84);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border:1px solid rgba(227,189,90,.5);box-shadow:0 24px 80px rgba(0,8,40,.6);transform:translateX(calc(100% + 40px));opacity:0;pointer-events:none;transition:transform .7s cubic-bezier(.2,.8,.2,1),opacity .5s;z-index:5;overscroll-behavior:contain}
+.panel.open{transform:none;opacity:1;pointer-events:auto}
+.p-head{display:grid;grid-template-columns:auto 1fr auto;gap:14px;align-items:center}
+.p-num{font:600 44px/1 var(--display);color:var(--gold)}
+.p-num small{font-size:14px;color:#9fb6ee}
+.p-head .kicker{color:#cfe0ff;font-size:10px;letter-spacing:.18em;line-height:1.5}
+.p-head h3{font-size:24px;color:#f3d77a;font-weight:600;line-height:1.2;letter-spacing:.04em;margin-top:4px}
+html[lang="te"] .p-head h3{font-family:var(--te)}
+.te-sub{font-family:var(--te);font-size:15px;color:#cfe0ff;margin-top:2px}
+html[lang="te"] .te-sub{font-family:var(--body)}
+.x{width:36px;height:36px;border-radius:50%;border:1px solid rgba(255,255,255,.5);background:transparent;color:#fff;font-size:22px;line-height:1;align-self:start}
+.x:hover{background:rgba(255,255,255,.15)}
+.p-sum{margin:16px 0 4px;font-size:21px;line-height:1.45;color:#fff}
+.p-sum2{margin:4px 0 14px;font-size:16px;color:#b9cbf0}
+.p-sum2.tel{font-family:var(--te);font-size:15.5px;line-height:1.7}
+.gallery{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:10px 0 16px}
+.vw{padding:0;border:0;background:none;text-align:center;color:#fff}
+.vw .im{display:block;aspect-ratio:16/10;border-radius:8px;overflow:hidden;border:1px solid rgba(143,180,255,.5);background:linear-gradient(135deg,#123489,#071a52)}
+.vw img{width:100%;height:100%;object-fit:cover;display:block}
+.vw:hover .im{border-color:var(--gold)}
+.vw em{display:block;margin-top:4px;font:500 10px var(--display);font-style:normal;letter-spacing:.1em;text-transform:uppercase;color:#cfe0ff}
+.pf{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:rgba(143,180,255,.22);border:1px solid rgba(143,180,255,.22);border-radius:12px;overflow:hidden;margin:0 0 14px}
+.pf div{background:rgba(8,30,92,.7);padding:10px 12px}
+.pf dt{font:500 10px var(--display);letter-spacing:.14em;text-transform:uppercase;color:var(--gold)}
+.pf dd{margin:3px 0 0;font-size:16px;line-height:1.35;color:#fff}
+.acc2{border-top:1px solid rgba(143,180,255,.28)}
+.acc2 summary{list-style:none;cursor:pointer;padding:13px 0;font:600 13px var(--display);letter-spacing:.12em;text-transform:uppercase;color:#f3d77a;display:flex;justify-content:space-between;gap:10px}
+.acc2 summary::-webkit-details-marker{display:none}
+.acc2 summary::after{content:"+";font-size:18px;color:#fff}
+.acc2[open] summary::after{content:"–"}
+.acc2 .b{padding:0 0 14px}
+.acc2 .b p{margin:0;font-size:18px;line-height:1.55;color:#f4f1e6}
+.vs{display:flex;flex-wrap:wrap;gap:6px;align-items:center;border-top:1px solid rgba(143,180,255,.28);padding-top:14px}
+.vs .kicker{width:100%;color:#cfe0ff}
+.ref{font-family:var(--display);font-size:11px;letter-spacing:.06em;border:1px solid rgba(143,180,255,.45);border-radius:6px;padding:4px 9px;background:rgba(10,36,110,.5);color:#fff}
+.p-nav{display:flex;justify-content:space-between;gap:8px;margin:16px 0 10px}
+.p-nav button{flex:1;min-width:0;padding:9px 12px;border-radius:10px;border:1px solid rgba(143,180,255,.4);background:rgba(10,36,110,.5);color:#fff;font:500 11px var(--display);letter-spacing:.06em;text-transform:uppercase;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.p-nav button:last-child{text-align:right}
+.p-nav button:hover{border-color:var(--gold)}
+.p-links{display:flex;gap:8px;flex-wrap:wrap}
+.p-note{margin:14px 0 0;font-size:14px;font-style:italic;color:#a9bce6}
+
+.banner{position:relative;border-radius:16px;overflow:hidden;aspect-ratio:21/8;background:linear-gradient(135deg,#123489,#071a52);border:1px solid rgba(227,189,90,.4)}
+.banner img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .9s}
+.banner.has img{opacity:1}
+.bn-over{position:absolute;inset:0;display:flex;justify-content:space-between;align-items:flex-end;gap:14px;flex-wrap:wrap;padding:20px 24px;background:linear-gradient(0deg,rgba(3,12,44,.92),rgba(3,12,44,0) 62%)}
+.bn-over .kicker{color:#f3d77a}
+.bn-title{font:500 clamp(18px,2.6vw,28px) var(--display);letter-spacing:.06em;text-transform:uppercase;color:#fff;margin-top:4px}
+.bn-note{font-size:15px;color:#cfe0ff;margin-top:2px;font-style:italic}
+
+.modal{position:fixed;inset:0;z-index:100;display:grid;place-items:center;padding:20px;background:rgba(2,8,32,.9);backdrop-filter:blur(6px)}
+.modal[hidden]{display:none}
+.modal figure{margin:0;max-width:min(1100px,100%);position:relative}
+.modal img{display:block;width:100%;max-height:78vh;object-fit:contain;border-radius:12px;border:1px solid rgba(227,189,90,.6);background:#0a1d52}
+.modal figcaption{margin-top:10px;text-align:center;font:500 12px var(--display);letter-spacing:.16em;text-transform:uppercase;color:#fff}
+.modal .x{position:absolute;right:8px;top:8px;background:rgba(6,22,70,.8)}
+
+@media (max-width:900px){
+ .bar .wrap{gap:8px}.nav{order:3;width:100%;margin-left:0;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}.nav button{white-space:nowrap}.lang{margin-left:auto}
+ .stage{min-height:600px}
+ .panel{left:10px;right:10px;top:auto;bottom:66px;width:auto;height:56%;transform:translateY(115%)}
+ .panel.open{transform:none}
+ .stage-tools{bottom:78px}
+}
+@media (max-width:640px){
+ .stage-title{top:12px;padding:14px 16px}
+ .stage-title .hint,.stage-title .cta,.orn{display:none}
+ .gold-title{font-size:27px}
+ .stage.focus .stage-tools{display:none}
+ .gallery{grid-template-columns:repeat(4,1fr);gap:6px}
+ .pf{grid-template-columns:1fr}
+ .banner{aspect-ratio:16/10}
+ .nav button{padding:5px 8px}
+}
+
+</style>
+
+<div class="bg" id="bg" aria-hidden="true"></div>
+<header class="bar">
+  <div class="wrap">
+    <button class="brand" data-go="home" aria-label="Home">
+      <svg width="30" height="22" viewBox="0 0 30 22" aria-hidden="true"><rect x="1" y="6" width="28" height="15" fill="none" stroke="#d9b54a" stroke-width="1.5"/><rect x="4" y="11" width="14" height="6" fill="#d9b54a"/><rect x="5" y="12" width="4" height="4" fill="#161427"/><path d="M15 1v4" stroke="#d9b54a" stroke-width="1.5"/></svg>
+      <span data-i18n="brand">Tabernacle</span>
+    </button>
+    <nav class="nav" aria-label="Sections">
+      <button data-scroll="stage" data-i18n="nav_3d">3D Tabernacle</button>
+      <button data-scroll="roadmap" data-i18n="nav_road">Roadmap</button>
+      <button data-scroll="plan" data-i18n="nav_plan">Walk the Tabernacle</button>
+      <button data-scroll="method" data-i18n="nav_method">Study Method</button>
+      <button data-scroll="camp" data-i18n="nav_camp">The Camp</button>
+      <button class="ref-mini" id="ref-nav" data-i18n="nav_ref">Diagram</button>
+    </nav>
+    <div class="lang" role="group" aria-label="Language">
+      <button id="lang-en" aria-pressed="true">EN</button>
+      <button id="lang-te" aria-pressed="false">తెలుగు</button>
+    </div>
+  </div>
+</header>
+
+<main id="app"></main>
+
+<div class="modal" id="ref-modal" hidden role="dialog" aria-modal="true" aria-label="Reference diagram"><figure><button class="x" data-close-ref aria-label="Close">×</button><img id="ref-img" alt="Tabernacle reference diagram" hidden><figcaption id="ref-cap"></figcaption></figure></div>
+<footer>
+  <div class="wrap">
+    <div><b style="font-family:var(--display);font-weight:400;color:#efe9d8;font-size:18px" data-i18n="brand">Tabernacle</b><br><span data-i18n="foot">A Deep &amp; Systematic Study · Exodus 25–40 · Leviticus · Numbers · Hebrews · Revelation</span></div>
+    <div class="mono" style="color:#d9b54a">“Let them make me a sanctuary; that I may dwell among them.” — Ex 25:8</div>
+  </div>
+</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+/* ============================================================
+   STUDY DATA — edit here.
+   Each part: n, en, te, pic (picture note from the notebook), refs.
+   Each topic: [number, English title, Telugu title, key references]
+   Add detailings in DETAILS below, keyed by topic number.
+   ============================================================ */
+const PARTS = [
+ {n:1,en:"The Foundation",sub:"Understanding God's dwelling place",te:"గుడారము యొక్క పునాది",pic:"Picture of Eden",topics:[
+  [1,"What is the Tabernacle?","గుడారము అంటే ఏమిటి?","Ex 25:8–9; Ex 40:34–35"],
+  [2,"Why did God command Moses to build it?","దేవుడు గుడారమును ఎందుకు నిర్మించమన్నాడు?","Ex 25:1–9; Ex 29:45–46"],
+  [3,"The meaning of Exodus 25:8","నిర్గమ 25:8 యొక్క లోతైన అర్థం","Ex 25:8"],
+  [4,"The Tabernacle in God's eternal plan","దేవుని నిత్య ప్రణాళికలో గుడారము","Heb 8:5; Heb 9:23–24; Rev 21:3"],
+  [5,"Eden, the Tabernacle and God's presence","ఏదెను తోట, గుడారమునకు ఉన్న సంబంధం · దేవుని సన్నిధి","Gen 2:8–15; Gen 3:8, 24; Ex 26:31"]]},
+ {n:2,en:"The Blueprint",sub:"The structure and architecture",te:"గుడారము యొక్క నిర్మాణం",pic:"Picture of Tabernacle",topics:[
+  [6,"The 3 divisions: Outer Court, Holy Place, Most Holy Place","బయటి ఆవరణము · పరిశుద్ధ స్థలము · అతి పరిశుద్ధ స్థలము","Ex 26:33; Ex 27:9; Heb 9:1–7"],
+  [7,"The measurements and dimensions","కొలతలు, పొడవు, వెడల్పు, ఎత్తు","Ex 26:15–30; Ex 27:9–18"],
+  [8,"The entrance and orientation","ప్రవేశ ద్వారము మరియు దిశ","Ex 27:13–16; Num 3:38"],
+  [9,"The courtyard and its pillars","ఆవరణము మరియు స్తంభాలు","Ex 27:9–19; Ex 38:9–20"],
+  [10,"The coverings, curtains and materials","తెరలు, స్తంభాలు, కవరింగులు","Ex 26:1–14, 31–37"]]},
+ {n:3,en:"The 7 Important Furnishings",sub:"Understanding every object",te:"గుడారములోని వస్తువులు",pic:"Picture of the Ark",topics:[
+  [11,"The Bronze Altar","దహనబలిపీఠము","Ex 27:1–8; Ex 38:1–7"],
+  [12,"The Bronze Laver","ఇత్తడి గంగాళము","Ex 30:17–21; Ex 38:8"],
+  [13,"The Golden Lampstand","బంగారు దీపస్తంభము","Ex 25:31–40; Lev 24:1–4"],
+  [14,"The Table of Showbread","సన్నిధి రొట్టెల బల్ల","Ex 25:23–30; Lev 24:5–9"],
+  [15,"The Altar of Incense","ధూపవేదిక","Ex 30:1–10, 34–38"],
+  [16,"The Ark of the Covenant","నిబంధన మందసము","Ex 25:10–16, 21–22; Heb 9:4"],
+  [17,"The Mercy Seat","కరుణాపీఠము","Ex 25:17–22; Lev 16:14; Rom 3:25"]]},
+ {n:4,en:"The Materials and their Significance",sub:"Metals, colours, fabric, wood and oil",te:"గుడారములో ఉపయోగించిన వస్తువులు, రంగులు",pic:"Picture of Tabernacle & Ark",topics:[
+  [18,"Gold, silver and bronze","బంగారం · వెండి · ఇత్తడి","Ex 25:3; Ex 38:24–31"],
+  [19,"Blue, purple and scarlet","నీల ధూమ్ర రక్త వర్ణములు","Ex 25:4; Ex 26:1, 31"],
+  [20,"Fine linen","సన్నపు నార","Ex 26:1; Ex 27:9; Rev 19:8"],
+  [21,"Acacia wood","తుమ్మకర్ర","Ex 25:5, 10, 23"],
+  [22,"Animal skins","జంతువుల చర్మములు","Ex 25:5; Ex 26:14"],
+  [23,"Oil, spices and incense","నూనె, సుగంధ ద్రవ్యములు","Ex 25:6; Ex 30:22–38"]]},
+ {n:5,en:"The Priesthood",sub:"Those who served before the Lord",te:"యాజకత్వము",pic:"Picture of Priest & dress",topics:[
+  [24,"Aaron and his sons","అహరోను మరియు అతని కుమారులు","Ex 28:1; Num 3:1–10"],
+  [25,"The High Priest's garments","ప్రధానయాజకుని వస్త్రములు","Ex 28:2–43"],
+  [26,"The Ephod and breastplate","ఏఫోదు · రొమ్ము పతకం","Ex 28:6–29"],
+  [27,"The Urim and Thummim","ఊరీము తుమ్మీము","Ex 28:30; Num 27:21"],
+  [28,"Consecration of priests","యాజకుల ప్రతిష్ఠాపన","Ex 29; Lev 8"],
+  [29,"The duties of the priests","యాజకుల బాధ్యతలు","Lev 10:10–11; Num 18:1–7"]]},
+ {n:6,en:"Sacrifices and Offerings",sub:"The five offerings of Leviticus",te:"బలులు & అర్పణలు",pic:"Picture of offerings",topics:[
+  [30,"Burnt offerings","దహనబలి","Lev 1; Lev 6:8–13"],
+  [31,"Grain offerings","నైవేద్యము","Lev 2; Lev 6:14–23"],
+  [32,"Peace offerings","సమాధానబలి","Lev 3; Lev 7:11–21"],
+  [33,"Sin offerings","పాపపరిహారబలి","Lev 4:1–5:13"],
+  [34,"Guilt offerings","అపరాధపరిహారబలి","Lev 5:14–6:7"],
+  [35,"The blood and atonement","రక్తము యొక్క ప్రాముఖ్యత","Lev 17:11; Heb 9:22"]]},
+ {n:7,en:"The Day of Atonement",sub:"Yom Kippur, once a year",te:"ప్రాయశ్చిత్త దినము",pic:"Picture of priest entering the Most Holy Place",topics:[
+  [36,"Leviticus 16","లేవీయకాండము 16","Lev 16"],
+  [37,"The two goats","రెండు మేకపోతులు","Lev 16:7–10, 20–22"],
+  [38,"The High Priest entering the Most Holy Place","ప్రధాన యాజకుడు అతి పరిశుద్ధ స్థలములో ప్రవేశించడం","Lev 16:2, 12–14; Heb 9:7"],
+  [39,"The blood on the Mercy Seat","కరుణాపీఠంపై రక్తము చల్లడం","Lev 16:14–15"],
+  [40,"The significance of atonement","ప్రాయశ్చిత్తము యొక్క అర్థం","Lev 16:30; Heb 9:11–12"]]},
+ {n:8,en:"The Tabernacle & Jesus Christ",sub:"The shadow and the substance",te:"గుడారము & యేసు క్రీస్తు",pic:"Picture of the torn veil",topics:[
+  [41,"Jesus is the true Tabernacle","యేసు నిజమైన గుడారము","John 1:14; John 2:19–21"],
+  [42,"Jesus as a Sacrifice","యేసు బలియాగము","John 1:29; Heb 10:10–14"],
+  [43,"Jesus as a High Priest","యేసు ప్రధాన యాజకుడు","Heb 4:14–16; Heb 7:23–27"],
+  [44,"Jesus as the way into God's presence","యేసే దేవుని దగ్గరకు వెళ్ళే మార్గము","John 14:6; Heb 10:19–22"],
+  [45,"The torn veil","దేవాలయపు తెర చినిగిపోవడం","Matt 27:51; Mark 15:38"],
+  [46,"Hebrews 8–10","హెబ్రీయులు 8–10","Heb 8–10"]]},
+ {n:9,en:"The Tabernacle in the Wilderness",sub:"Built, filled and carried",te:"అరణ్యములో గుడారం",pic:"Picture of the tribes' arrangement",topics:[
+  [47,"The Tabernacle's construction","గుడార నిర్మాణము","Ex 35–40"],
+  [48,"Bezalel and Oholiab","బెసలేలు & అహోలీయాబు","Ex 31:1–11; Ex 35:30–35"],
+  [49,"The cloud and the glory of God","దేవుని మహిమ మరియు మేఘము","Ex 40:34–38; Num 9:15–23"],
+  [50,"The arrangement during Israel's journey","గుడారము యొక్క ప్రయాణ విధానం","Num 4; Num 10:11–28"],
+  [51,"The tribes and their positions around it","ఇశ్రాయేలు గోత్రాల నివాస ఏర్పాటు","Num 2; Num 3:23–38"]]},
+ {n:10,en:"The Tabernacle throughout Biblical History",sub:"From Shiloh to Solomon",te:"బైబిలు చరిత్రలో గుడారము",pic:"Picture of Solomon's Temple",topics:[
+  [52,"The Tabernacle at Shiloh","షిలోహులో గుడారం","Josh 18:1; Judg 18:31"],
+  [53,"The Tabernacle during Samuel's time","సమూయేలు కాలములో గుడారము","1 Sam 1–4"],
+  [54,"David and the Ark","దావీదు మరియు నిబంధన మందసము","2 Sam 6; 1 Chr 15–16"],
+  [55,"Solomon's Temple","సొలొమోను దేవాలయము","1 Kgs 6–8; 2 Chr 3–5"],
+  [56,"The transition from Tabernacle to Temple","గుడారము నుండి దేవాలయమునకు మార్పు","1 Kgs 8:1–11"]]},
+ {n:11,en:"The Spiritual Meaning of the Tabernacle",sub:"What it teaches about God",te:"దేవుని పరిశుద్ధత, సన్నిధి, పాపము",pic:"",topics:[
+  [57,"God's holiness","దేవుని పరిశుద్ధత","Lev 11:44–45; Isa 6:3"],
+  [58,"God's presence","దేవుని సన్నిధి","Ex 33:14–16; Ps 16:11"],
+  [59,"Sin and separation","పాపము మరియు వేరుపాటు","Isa 59:2; Gen 3:23–24"],
+  [60,"Cleansing and consecration","శుద్ధీకరణ మరియు ప్రతిష్ఠ","Ex 30:17–21; 1 John 1:7–9"],
+  [61,"Worship and fellowship","ఆరాధన మరియు సహవాసము","Ps 100:4; Lev 3"],
+  [62,"Access to God","దేవుని దగ్గరకు ప్రవేశం","Heb 10:19–22; Eph 2:18"]]},
+ {n:12,en:"The Tabernacle and the Believer",sub:"God's dwelling in us",te:"విశ్వాసి శరీరము దేవుని ఆలయముగా ఉండటం",pic:"",topics:[
+  [63,"Our bodies as God's temple","మన శరీరము దేవుని ఆలయము","1 Cor 6:19–20"],
+  [64,"The indwelling Holy Spirit","మనలో నివసించే పరిశుద్ధాత్మ","John 14:16–17; Rom 8:9–11"],
+  [65,"Living a life of holiness","పరిశుద్ధ జీవితము","1 Pet 1:15–16; Rom 12:1"],
+  [66,"Worship in spirit and truth","ఆత్మతోను సత్యముతోను ఆరాధన","John 4:23–24"],
+  [67,"Fellowship with God","దేవునితో సహవాసము","1 John 1:3–7"]]},
+ {n:13,en:"The Tabernacle and the Church",sub:"God's household together",te:"సంఘము దేవుని నివాసస్థలముగా ఉండటం",pic:"",topics:[
+  [68,"The church as God's dwelling place","సంఘము దేవుని నివాసస్థలము","Eph 2:19–22"],
+  [69,"Living stones","సజీవమైన రాళ్లు","1 Pet 2:4–5"],
+  [70,"The priesthood of believers","విశ్వాసుల యాజకత్వము","1 Pet 2:9; Rev 1:6"],
+  [71,"Corporate worship","సమాజ ఆరాధన","Heb 10:24–25; Acts 2:42–47"]]},
+ {n:14,en:"The Tabernacle and Eternity",sub:"God with us forever",te:"పరలోక పరిశుద్ధ స్థలము · ప్రకటన 21:3",pic:"",topics:[
+  [72,"The heavenly sanctuary","పరలోక పరిశుద్ధ స్థలము","Heb 8:1–2; Heb 9:24"],
+  [73,"The Tabernacle in Hebrews","హెబ్రీయులు పత్రికలో గుడారము","Heb 8–10"],
+  [74,"Revelation 21:3","ప్రకటన 21:3 — దేవుడు మనుష్యులతో నివసించడం","Rev 21:3"],
+  [75,"God dwelling with humanity forever","దేవుడు నిత్యము మనుష్యులతో","Rev 21:1–7, 22–23; Rev 22:3–5"]]},
+ {n:15,en:"Advanced Theological Study",sub:"Typology, covenants and background",te:"పాత & క్రొత్త నిబంధన సంబంధం",pic:"",topics:[
+  [76,"Tabernacle typology","గుడార ఛాయారూపకాలు","Col 2:16–17; Heb 10:1"],
+  [77,"Old Covenant and New Covenant","పాత నిబంధన మరియు క్రొత్త నిబంధన","Jer 31:31–34; Heb 8:6–13"],
+  [78,"The symbolism and limits of symbolism","సంకేతార్థాలు మరియు వాటి పరిమితులు","Heb 9:5"],
+  [79,"Jewish historical & cultural background","యూదుల చారిత్రక & సాంస్కృతిక నేపథ్యం","Ex 12; Lev 23"],
+  [80,"Comparing Exodus, Leviticus, Numbers, Hebrews and Revelation","నిర్గమ, లేవీ, సంఖ్యా, హెబ్రీ, ప్రకటన పోలిక","Ex 25–40; Lev 1–16; Num 1–10; Heb 8–10; Rev 21"]]}
+];
+
+/* Quick facts drawn straight from the text of Scripture (cubit ≈ 45 cm / 18 in). */
+const FACTS = {
+ 6:[["Outer Court","100 × 50 cubits (Ex 27:18)"],["Holy Place","20 × 10 cubits"],["Most Holy Place","10 × 10 × 10 cubits, a cube"]],
+ 7:[["Court","100 × 50 cubits, hangings 5 high"],["Tent","30 × 10 × 10 cubits"],["Boards","48 boards, each 10 × 1.5 cubits"],["Approx. metric","Court ≈ 45 × 22.5 m"]],
+ 8:[["Faces","East (Ex 27:13)"],["Gate width","20 cubits"],["Screen","Blue, purple, scarlet, fine twined linen"],["Camped at the east","Moses, Aaron & sons (Num 3:38)"]],
+ 9:[["Pillars","60: 20 north, 20 south, 10 west, 10 east"],["Bases","Bronze sockets"],["Hooks & bands","Silver"],["Hangings","Fine twined linen"]],
+ 10:[["1st covering","Fine linen with cherubim, 10 curtains"],["2nd","Goats' hair, 11 curtains"],["3rd","Rams' skins dyed red"],["4th","Fine leather (tachash) skins"]],
+ 11:[["Size","5 × 5 × 3 cubits"],["Material","Acacia overlaid with bronze"],["Feature","A horn on each corner"],["Place","Inside the gate"]],
+ 12:[["Size","Not given in Scripture"],["Material","Bronze, from the women's mirrors (Ex 38:8)"],["Use","Priests washed hands and feet"],["Place","Between altar and tent"]],
+ 13:[["Weight","One talent of pure gold"],["Lamps","Seven"],["Design","Almond blossoms, buds, flowers"],["Place","South side, Holy Place"]],
+ 14:[["Size","2 × 1 × 1.5 cubits"],["Material","Acacia overlaid with gold"],["Bread","12 loaves, renewed each Sabbath"],["Place","North side, Holy Place"]],
+ 15:[["Size","1 × 1 × 2 cubits"],["Material","Acacia overlaid with gold"],["Use","Incense morning and evening"],["Place","Before the veil"]],
+ 16:[["Size","2.5 × 1.5 × 1.5 cubits"],["Material","Acacia overlaid with gold"],["Contents","Tablets, manna, Aaron's rod (Heb 9:4)"],["Place","Most Holy Place"]],
+ 17:[["Size","2.5 × 1.5 cubits"],["Material","Pure gold"],["Cherubim","Two, of one piece with it"],["“There I will meet with you”","Ex 25:22"]],
+ 37:[["Goat 1","For the LORD — sin offering"],["Goat 2","Azazel — sent into the wilderness"],["Date","10th day, 7th month"]],
+ 51:[["East","Judah, Issachar, Zebulun"],["South","Reuben, Simeon, Gad"],["West","Ephraim, Manasseh, Benjamin"],["North","Dan, Asher, Naphtali"]]
+};
+
+/* Detailings — paste each topic's notes here as they are written.
+   Keys: foundation, history, physical, spiritual, christ, crossrefs, application, reflection */
+const DETAILS = {};
+
+const METHOD = [
+ ["foundation","Biblical foundation","Exact Bible passages","బైబిలు పునాది"],
+ ["history","Historical background","Why and when it was established","చారిత్రక నేపథ్యం"],
+ ["physical","Physical description","Materials, dimensions, construction","భౌతిక వివరణ"],
+ ["spiritual","Spiritual significance","What the passage teaches","ఆత్మీయ ప్రాముఖ్యత"],
+ ["christ","Christ-centred meaning","How it relates to Jesus","క్రీస్తు కేంద్రిత అర్థం"],
+ ["crossrefs","Cross-references","Connections throughout Scripture","అనుబంధ వచనాలు"],
+ ["application","Practical application","What we learn as believers","ఆచరణాత్మక అన్వయం"],
+ ["reflection","Reflection","Questions for personal meditation","ధ్యానం"]
+];
+
+const I18N = {
+ en:{brand:"Tabernacle",nav_3d:"3D Tabernacle",nav_ref:"Diagram",nav_road:"Roadmap",nav_plan:"Walk the Tabernacle",nav_method:"Study Method",nav_camp:"The Camp",
+  foot:"A Deep & Systematic Study · Exodus 25–40 · Leviticus · Numbers · Hebrews · Revelation",
+  part:"Part",topic:"Topic",topics:"topics",home:"Home",refs:"Key references",facts:"Quick facts",notes:"My notes",
+  notesHint:"Saved in this browser only.",mark:"Mark as studied",marked:"Studied ✓",prev:"Previous",next:"Next",
+  pending:"Detailing is being written. It will appear here soon.",picAdd:"Picture to be added",search:"Search all 80 topics…",studied:"studied"},
+ te:{brand:"గుడారము",nav_3d:"3D గుడారము",nav_ref:"చిత్రం",nav_road:"అధ్యయన మార్గం",nav_plan:"గుడారములో నడవండి",nav_method:"అధ్యయన విధానం",nav_camp:"శిబిరము",
+  foot:"లోతైన & క్రమబద్ధమైన అధ్యయనం · నిర్గమ 25–40 · లేవీ · సంఖ్యా · హెబ్రీ · ప్రకటన",
+  part:"భాగం",topic:"అంశం",topics:"అంశాలు",home:"హోమ్",refs:"ముఖ్య వచనాలు",facts:"ముఖ్య వివరాలు",notes:"నా నోట్స్",
+  notesHint:"ఈ బ్రౌజర్‌లో మాత్రమే భద్రపరచబడుతుంది.",mark:"చదివినట్లు గుర్తించు",marked:"చదివాను ✓",prev:"మునుపటి",next:"తరువాత",
+  pending:"వివరణ వ్రాయబడుతోంది. త్వరలో ఇక్కడ కనిపిస్తుంది.",picAdd:"చిత్రం జోడించబడుతుంది",search:"80 అంశాలలో వెతకండి…",studied:"చదివినవి"}
+};
+
+/* ---------- state ---------- */
+const store={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+let LANG=store.get("tab_lang","en");
+let DONE=new Set(store.get("tab_done",[]));
+const ALL=PARTS.flatMap(p=>p.topics.map(t=>({n:t[0],en:t[1],te:t[2],refs:t[3],part:p})));
+const t=k=>I18N[LANG][k]||I18N.en[k];
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const T=(x)=>LANG==="te"&&x.te?x.te:x.en;
+const app=document.getElementById("app");
+
+/* ---------- home ---------- */
+function home(){
+ const done=DONE.size;
+ return `
+${stageHTML()}
+
+ <section class="block"><div class="wrap">
+  <div class="sec-head"><div><div class="eyebrow">${LANG==="te"?"మన లక్ష్యం":"Our goal"}</div><h2>${LANG==="te"?"మనం అర్థం చేసుకోవలసినవి":"Six things we will understand"}</h2></div></div>
+  <div class="goals">
+   ${["What God commanded Moses to build","Why every detail was important","What each object, material, colour and measurement meant","How the Tabernacle functioned","How it points to Jesus Christ","How its message applies to believers today"].map((g,i)=>`<div class="goal"><span class="mono">0${i+1}</span><p>${g}</p></div>`).join("")}
+  </div>
+  ${LANG==="en"?`<div class="te-intro">నా ఉద్దేశం, మీకు కేవలం గుడారంలోని వస్తువుల పేర్లు, కొలతలు, రంగులు తెలియజేయడం మాత్రమే కాదు. ప్రతి అంశం వెనుక ఉన్న దేవుని ఉద్దేశాన్ని, దాని ఆత్మీయ ప్రాముఖ్యతను, యేసుక్రీస్తుతో దానికున్న సంబంధాన్ని బైబిలు ఆధారంగా వివరించడం.</div>`:""}
+ </div></section>
+
+ <div class="wrap"><div class="threads" title="Blue, purple and scarlet — Exodus 26:1"></div></div>
+
+ <section class="block" id="plan"><div class="wrap">
+  <div class="sec-head"><div><div class="eyebrow">${LANG==="te"?"ఇంటరాక్టివ్ ప్లాన్":"Interactive plan · drawn to scale in cubits"}</div><h2>${t("nav_plan")}</h2>
+  <p>${LANG==="te"?"ప్రతి వస్తువుపై నొక్కండి, లేదా తూర్పు ద్వారం నుండి కరుణాపీఠము వరకు నడవండి.":"Tap any object, or walk the worshipper's path from the east gate to the Mercy Seat."}</p></div>
+  <div class="walk"><button class="chip gold" id="walk-prev">← ${t("prev")}</button><button class="chip gold" id="walk-next">${LANG==="te"?"నడక ప్రారంభించు":"Walk the path"} →</button></div></div>
+  <div class="plan-grid">
+   <div class="plan-box">${planSVG()}</div>
+   <aside class="plan-info" id="plan-info" aria-live="polite"></aside>
+  </div>
+ </div></section>
+
+ <section class="block" id="roadmap" style="padding-top:20px"><div class="wrap">
+  <div class="sec-head"><div><div class="eyebrow">${LANG==="te"?"అధ్యయన మార్గం":"Our study roadmap"}</div><h2>${LANG==="te"?"15 ప్రధాన భాగాలు":"15 major parts, 80 topics"}</h2></div>
+   <div class="progress"><b>${done}</b> / 80 ${t("studied")}</div></div>
+  <div class="tools"><input class="search" id="q" type="search" placeholder="${t("search")}" aria-label="${t("search")}"></div>
+  <div id="results" class="results" hidden></div>
+  <div class="parts" id="parts">
+   ${PARTS.map(p=>{const d=p.topics.filter(x=>DONE.has(x[0])).length;return `<button class="part" data-go="part-${p.n}">
+    <span class="num">${String(p.n).padStart(2,"0")}</span>
+    <h3>${LANG==="te"?esc(p.te):esc(p.en)}</h3>
+    <span class="te">${LANG==="te"?esc(p.en):esc(p.te)}</span>
+    <span class="meta"><span>${p.topics[0][0]}–${p.topics.at(-1)[0]} · ${p.topics.length} ${t("topics")}</span><span>${d}/${p.topics.length}</span></span>
+    <span class="bar-p"><i style="width:${d/p.topics.length*100}%"></i></span></button>`}).join("")}
+  </div>
+ </div></section>
+
+ <section class="block" id="method"><div class="wrap">
+  <div class="sec-head"><div><div class="eyebrow">${LANG==="te"?"ప్రతి అంశాన్ని ఎలా అధ్యయనం చేస్తాము":"How we will study each topic"}</div><h2>${t("nav_method")}</h2><p>${LANG==="te"?"ప్రతి అంశానికి ఈ 8 దశలను అనుసరిస్తాము.":"Every subject follows the same eight-part pattern."}</p></div></div>
+  <div class="method">${METHOD.map((m,i)=>`<div><span class="mono" style="color:var(--gold)">${i+1}</span><h3>${LANG==="te"?m[3]:m[1]}</h3><p>${m[2]}</p></div>`).join("")}</div>
+  <div class="distinct">
+   <div><h3>${LANG==="te"?"బైబిలు స్పష్టంగా చెప్పేది":"What the Bible explicitly says"}</h3><p>The plain words of the text.</p></div>
+   <div><h3>${LANG==="te"?"సందర్భం నుండి అర్థమయ్యేది":"What can reasonably be understood"}</h3><p>Conclusions drawn from the biblical context.</p></div>
+   <div><h3>${LANG==="te"?"సాంప్రదాయ వివరణ":"Traditional interpretation"}</h3><p>Christian interpretation or symbolic application.</p></div>
+  </div>
+  <p class="callout">This distinction is important because we should not force meanings onto every colour, number or measurement.</p>
+ </div></section>
+
+ <section class="block" id="camp" style="padding-top:20px"><div class="wrap">
+  <div class="sec-head"><div><div class="eyebrow">Numbers 2 – 3</div><h2>${LANG==="te"?"గోత్రాల నివాస ఏర్పాటు":"The camp around the Tabernacle"}</h2><p>${LANG==="te"?"ప్రతి గోత్రంపై నొక్కండి.":"Twelve tribes in four camps, with the Levites closest to the tent. Tap a tribe."}</p></div></div>
+  <div class="camp-wrap"><div class="camp-box">${campSVG()}</div><div class="camp-info" id="camp-info"></div></div>
+ </div></section>`;
+}
+
+/* ---------- interactive plan (10px = 1 cubit, east on the right) ---------- */
+const SPOTS = {
+ gate:{en:"The Gate",te:"ద్వారము",ref:"Ex 27:16",topic:8,f:[["Width","20 cubits"],["Colours","Blue, purple, scarlet, fine linen"],["Faces","East"]],d:"The only way into the court. Every worshipper entered from the east, through one gate."},
+ court:{en:"The Outer Court",te:"బయటి ఆవరణము",ref:"Ex 27:9–18",topic:9,f:[["Size","100 × 50 cubits"],["Pillars","60"],["Hangings","Fine twined linen, 5 cubits high"]],d:"A linen wall separated the holy ground from the camp."},
+ altar:{en:"The Bronze Altar",te:"దహనబలిపీఠము",ref:"Ex 27:1–8",topic:11,f:FACTS[11],d:"The first object inside the gate. No one went further without sacrifice."},
+ laver:{en:"The Bronze Laver",te:"ఇత్తడి గంగాళము",ref:"Ex 30:17–21",topic:12,f:FACTS[12],d:"The priests washed here before entering the tent or approaching the altar."},
+ door:{en:"The Holy Place",te:"పరిశుద్ధ స్థలము",ref:"Ex 26:36–37",topic:6,f:[["Size","20 × 10 × 10 cubits"],["Entrance","Screen on five gold-covered pillars"],["Who entered","Priests only"]],d:"Only priests entered here daily to tend the lamp, bread and incense."},
+ lamp:{en:"The Golden Lampstand",te:"బంగారు దీపస్తంభము",ref:"Ex 25:31–40",topic:13,f:FACTS[13],d:"The only light inside the Holy Place."},
+ table:{en:"The Table of Showbread",te:"సన్నిధి రొట్టెల బల్ల",ref:"Ex 25:23–30",topic:14,f:FACTS[14],d:"Twelve loaves set before the LORD continually, one for each tribe."},
+ incense:{en:"The Altar of Incense",te:"ధూపవేదిక",ref:"Ex 30:1–10",topic:15,f:FACTS[15],d:"Placed directly before the veil, nearest to the Ark."},
+ veil:{en:"The Veil",te:"అడ్డతెర",ref:"Ex 26:31–33",topic:45,f:[["Colours","Blue, purple, scarlet, fine linen"],["Design","Cherubim woven in"],["Divides","Holy Place from Most Holy Place"]],d:"The veil that Matthew 27:51 records as torn from top to bottom."},
+ ark:{en:"The Ark & Mercy Seat",te:"నిబంధన మందసము · కరుణాపీఠము",ref:"Ex 25:10–22",topic:16,f:FACTS[16],d:"“There I will meet with you” (Ex 25:22). Entered once a year by the High Priest."}
+};
+const PATH=["gate","altar","laver","door","lamp","table","incense","veil","ark"];
+function planSVG(){
+ const pil=[];for(let x=0;x<=100;x+=5){pil.push([x,0],[x,50])}for(let y=5;y<50;y+=5){pil.push([0,y],[100,y])}
+ return `<svg viewBox="0 0 1080 600" role="img" aria-label="Plan of the Tabernacle court">
+ <defs><linearGradient id="thr" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="var(--blue)"/><stop offset=".33" stop-color="var(--blue)"/><stop offset=".33" stop-color="var(--purple)"/><stop offset=".66" stop-color="var(--purple)"/><stop offset=".66" stop-color="var(--scarlet)"/><stop offset="1" stop-color="var(--scarlet)"/></linearGradient></defs>
+ <g class="hs" data-k="court"><rect x="40" y="40" width="1000" height="500" fill="var(--bg)" stroke="var(--muted)" stroke-width="2"/></g>
+ ${pil.map(([x,y])=>`<circle cx="${40+x*10}" cy="${40+y*10}" r="3.5" fill="var(--bronze)"/>`).join("")}
+ <g class="hs" data-k="gate"><rect x="1034" y="190" width="12" height="200" fill="url(#thr)"/></g>
+ <g class="hs" data-k="altar"><rect x="735" y="265" width="50" height="50" fill="var(--bronze)" stroke="var(--ink)" stroke-width="1"/>${[[735,265],[777,265],[735,307],[777,307]].map(([x,y])=>`<rect x="${x}" y="${y}" width="8" height="8" fill="var(--ink)"/>`).join("")}</g>
+ <g class="hs" data-k="laver"><circle cx="640" cy="290" r="18" fill="var(--bronze)" stroke="var(--ink)" stroke-width="1"/><circle cx="640" cy="290" r="10" fill="var(--blue)" opacity=".6"/></g>
+ <g class="hs" data-k="door"><rect x="340" y="240" width="200" height="100" fill="var(--gold-soft)" stroke="var(--gold)" stroke-width="2"/><rect x="536" y="240" width="6" height="100" fill="url(#thr)"/></g>
+ <rect x="240" y="240" width="100" height="100" fill="var(--gold-soft)" stroke="var(--gold)" stroke-width="2" pointer-events="none"/>
+ <g class="hs" data-k="veil"><rect x="336" y="240" width="8" height="100" fill="url(#thr)"/></g>
+ <g class="hs" data-k="ark"><rect x="277" y="282" width="26" height="16" fill="var(--gold)" stroke="var(--ink)" stroke-width="1"/><path d="M280 282 l5 -7 M300 282 l-5 -7" stroke="var(--ink)" stroke-width="1.5"/></g>
+ <g class="hs" data-k="incense"><rect x="358" y="284" width="12" height="12" fill="var(--gold)" stroke="var(--ink)" stroke-width="1"/></g>
+ <g class="hs" data-k="table"><rect x="430" y="252" width="22" height="12" fill="var(--gold)" stroke="var(--ink)" stroke-width="1"/></g>
+ <g class="hs" data-k="lamp"><g stroke="var(--gold)" stroke-width="3" fill="none"><path d="M441 336 v-22 M441 324 q-12 0 -12 -10 M441 324 q12 0 12 -10 M441 320 q-7 0 -7 -6 M441 320 q7 0 7 -6"/></g></g>
+ <g font-family="IBM Plex Mono, monospace" font-size="13" fill="var(--muted)">
+  <text x="540" y="30" text-anchor="middle">NORTH</text><text x="540" y="566" text-anchor="middle">SOUTH</text>
+  <text x="1060" y="300" transform="rotate(90 1060 300)" text-anchor="middle">EAST · GATE</text><text x="22" y="300" transform="rotate(-90 22 300)" text-anchor="middle">WEST</text>
+  <text x="290" y="356" text-anchor="middle">MOST HOLY</text><text x="440" y="356" text-anchor="middle">HOLY PLACE</text>
+  <text x="760" y="334" text-anchor="middle">ALTAR</text><text x="640" y="326" text-anchor="middle">LAVER</text>
+  <text x="540" y="592" text-anchor="middle">100 cubits ≈ 45 m · 50 cubits ≈ 22.5 m</text>
+ </g>
+ <path id="trail" d="" fill="none" stroke="var(--gold)" stroke-width="2" stroke-dasharray="6 6"/>
+ </svg>`;
+}
+const SPOT_XY={gate:[1040,290],altar:[760,290],laver:[640,290],door:[540,290],lamp:[441,322],table:[441,258],incense:[364,290],veil:[340,290],ark:[290,290]};
+let walkI=-1;
+function showSpot(k){
+ const s=SPOTS[k];if(!s)return;
+ document.querySelectorAll(".hs").forEach(g=>g.classList.toggle("on",g.dataset.k===k));
+ const i=PATH.indexOf(k);
+ const tr=document.getElementById("trail");
+ if(tr){if(i>=0){tr.setAttribute("d","M"+PATH.slice(0,i+1).map(p=>SPOT_XY[p].join(" ")).join(" L"))}else tr.setAttribute("d","")}
+ document.getElementById("plan-info").innerHTML=`
+  <div class="eyebrow">${i>=0?`Step ${i+1} of ${PATH.length}`:"The court"} · ${s.ref}</div>
+  <h3>${LANG==="te"?s.te:s.en}</h3>
+  <p style="margin:0;color:var(--muted)">${LANG==="te"?s.en:s.te}</p>
+  <p>${s.d}</p>
+  <dl class="facts">${s.f.map(([a,b])=>`<dt>${a}</dt><dd>${b}</dd>`).join("")}</dl>
+  <button class="chip gold" data-go="topic-${s.topic}">${t("topic")} ${s.topic} →</button>
+  <div class="steps">${PATH.map((p,j)=>`<i class="${j<=i?"on":""}"></i>`).join("")}</div>`;
+}
+
+/* ---------- camp (Numbers 2) ---------- */
+const CAMP={east:[["Judah","యూదా",74600],["Issachar","ఇశ్శాఖారు",54400],["Zebulun","జెబూలూను",57400]],
+ south:[["Reuben","రూబేను",46500],["Simeon","షిమ్యోను",59300],["Gad","గాదు",45650]],
+ west:[["Ephraim","ఎఫ్రాయిము",40500],["Manasseh","మనష్షే",32200],["Benjamin","బెన్యామీను",35400]],
+ north:[["Dan","దాను",62700],["Asher","ఆషేరు",41500],["Naphtali","నఫ్తాలి",53400]]};
+const LEVI={east:"Moses, Aaron & sons (Num 3:38)",south:"Kohathites (Num 3:29)",west:"Gershonites (Num 3:23)",north:"Merarites (Num 3:35)"};
+const CAMP_COL={east:"var(--scarlet)",south:"var(--gold)",west:"var(--blue)",north:"var(--purple)"};
+function campSVG(){
+ const W=120,H=46,g=[];
+ const place={east:(i)=>[470,150+i*56],west:(i)=>[10,150+i*56],north:(i)=>[100+i*130,10],south:(i)=>[100+i*130,374]};
+ for(const side in CAMP){CAMP[side].forEach((tr,i)=>{const[x,y]=place[side](i);g.push(`<g class="tribe" data-side="${side}" tabindex="0"><rect x="${x}" y="${y}" width="${W}" height="${H}" rx="8" fill="var(--surface)" stroke="${CAMP_COL[side]}" stroke-width="2"/><text x="${x+W/2}" y="${y+20}" text-anchor="middle" font-size="15" fill="var(--ink)" font-family="Newsreader, Georgia, serif">${LANG==="te"?tr[1]:tr[0]}</text><text x="${x+W/2}" y="${y+37}" text-anchor="middle" font-size="11" fill="var(--muted)" font-family="IBM Plex Mono, monospace">${tr[2].toLocaleString("en-IN")}</text></g>`)})}
+ return `<svg viewBox="0 0 600 430" role="img" aria-label="Camp of Israel">
+  <rect x="160" y="100" width="280" height="230" rx="10" fill="none" stroke="var(--line)" stroke-dasharray="4 4"/>
+  <text x="300" y="120" text-anchor="middle" font-size="11" fill="var(--muted)" font-family="IBM Plex Mono, monospace">LEVITES</text>
+  <rect x="220" y="185" width="160" height="60" fill="var(--gold-soft)" stroke="var(--gold)" stroke-width="2"/>
+  <rect x="220" y="185" width="40" height="60" fill="var(--gold)" opacity=".5"/>
+  <text x="310" y="220" text-anchor="middle" font-size="14" fill="var(--ink)" font-family="Marcellus, serif">TABERNACLE</text>
+  <text x="590" y="215" font-size="11" fill="var(--muted)" font-family="IBM Plex Mono, monospace" transform="rotate(90 590 215)" text-anchor="middle">EAST</text>
+  ${g.join("")}</svg>`;
+}
+function showCamp(side){
+ document.querySelectorAll(".tribe").forEach(x=>x.classList.toggle("on",x.dataset.side===side));
+ const rows=CAMP[side],tot=rows.reduce((a,r)=>a+r[2],0);
+ const name={east:"East · camp of Judah",south:"South · camp of Reuben",west:"West · camp of Ephraim",north:"North · camp of Dan"}[side];
+ document.getElementById("camp-info").innerHTML=`<div class="eyebrow">Numbers 2</div><h3 style="font-size:26px;margin:6px 0">${name}</h3>
+  <p style="color:var(--muted);margin:0">Levites on this side: ${LEVI[side]}</p>
+  <table>${rows.map(r=>`<tr><td>${r[0]} <span style="color:var(--muted);font-family:var(--te);font-size:13px">${r[1]}</span></td><td>${r[2].toLocaleString("en-IN")}</td></tr>`).join("")}
+  <tr><td><b>Camp total</b></td><td><b>${tot.toLocaleString("en-IN")}</b></td></tr></table>
+  <p style="font-size:14px;color:var(--muted)">All Israel numbered: 6,03,550 (Num 2:32). Judah's camp set out first (Num 2:9).</p>
+  <button class="chip gold" data-go="topic-51">${t("topic")} 51 →</button>`;
+}
+
+/* ---------- part view ---------- */
+function partView(n){
+ const p=PARTS.find(x=>x.n===n);if(!p)return home();
+ return `<div class="wrap">
+  <div class="crumbs"><button data-go="home">${t("home")}</button>/<span>${t("part")} ${p.n}</span></div>
+  <div class="view-head"><div class="eyebrow">${t("part")} ${p.n} of 15 · ${p.topics.length} ${t("topics")}</div>
+   <h1>${esc(LANG==="te"?p.te:p.en)}</h1><div class="te">${esc(LANG==="te"?p.en:p.te)} · ${esc(p.sub)}</div></div>
+  <div class="threads"></div>
+<div style="margin-top:26px">${bannerHTML(PART_SPOT[p.n],LANG==="te"?p.te:p.en,t("part")+" "+p.n,p.pic)}</div>
+  <div class="topics">${p.topics.map(x=>`<button class="topic-row" data-go="topic-${x[0]}"><span class="n">${x[0]}</span><span class="t">${esc(LANG==="te"?x[2]:x[1])}${DONE.has(x[0])?'<span class="done-dot" aria-label="studied"></span>':""}<small>${esc(LANG==="te"?x[1]:x[2])}</small></span><span class="refs">${esc(x[3])}</span></button>`).join("")}</div>
+  <div class="pager">${n>1?`<button data-go="part-${n-1}"><small>${t("prev")}</small>${t("part")} ${n-1} · ${esc(T(PARTS[n-2]))}</button>`:"<span></span>"}${n<15?`<button data-go="part-${n+1}" style="text-align:right"><small>${t("next")}</small>${t("part")} ${n+1} · ${esc(T(PARTS[n]))}</button>`:""}</div>
+ </div>`;
+}
+
+/* ---------- topic view ---------- */
+function topicView(n){
+ const x=ALL.find(a=>a.n===n);if(!x)return home();
+ const p=x.part,det=DETAILS[n]||{},f=FACTS[n],note=store.get("tab_note_"+n,"");
+ const prev=ALL.find(a=>a.n===n-1),next=ALL.find(a=>a.n===n+1);
+ return `<div class="wrap">
+  <div class="crumbs"><button data-go="home">${t("home")}</button>/<button data-go="part-${p.n}">${t("part")} ${p.n}</button>/<span>${t("topic")} ${n}</span></div>
+  <div class="view-head"><div class="eyebrow">${t("topic")} ${n} of 80 · ${esc(T(p))}</div>
+   <h1>${esc(LANG==="te"?x.te:x.en)}</h1><div class="te">${esc(LANG==="te"?x.en:x.te)}</div></div>
+  <div class="topic-grid">
+   <div style="min-width:0">
+${bannerHTML(topicSpot(n),x.en,t("topic")+" "+n,p.pic)}
+    ${METHOD.map((m,i)=>`<details class="acc" ${i===0?"open":""}><summary><span class="mono">${i+1}</span><b>${LANG==="te"?m[3]:m[1]}</b><em>${m[2]}</em></summary>
+     <div class="body">${det[m[0]]?det[m[0]]:(i===0?`<p>${esc(x.refs)}</p><p class="pending">${t("pending")}</p>`:`<p class="pending">${t("pending")}</p>`)}</div></details>`).join("")}
+    <div class="pager">${prev?`<button data-go="topic-${prev.n}"><small>${t("prev")} · ${prev.n}</small>${esc(T(prev))}</button>`:"<span></span>"}${next?`<button data-go="topic-${next.n}" style="text-align:right"><small>${t("next")} · ${next.n}</small>${esc(T(next))}</button>`:""}</div>
+   </div>
+   <aside class="side">
+    <button class="toggle-done" id="done-btn" aria-pressed="${DONE.has(n)}">${DONE.has(n)?t("marked"):t("mark")}</button>
+    <div class="card"><h3>${t("refs")}</h3><div class="refs-list">${x.refs.split(";").map(r=>`<span class="ref">${esc(r.trim())}</span>`).join("")}</div></div>
+    ${f?`<div class="card"><h3>${t("facts")}</h3><div class="facts2">${f.map(([a,b])=>`<div><span>${a}</span><span>${b}</span></div>`).join("")}</div></div>`:""}
+    <div class="card"><h3>${t("notes")}</h3><textarea id="note" aria-label="${t("notes")}">${esc(note)}</textarea><div class="mono" style="color:var(--muted);margin-top:6px">${t("notesHint")}</div></div>
+   </aside>
+  </div>
+ </div>`;
+}
+
+/* ---------- router ---------- */
+function render(){
+ unmount3D();
+ document.documentElement.lang=LANG;
+ setTimeout(()=>{if(!document.getElementById("stage")&&ensure3D()&&!G.thumbs){G.thumbs="pending";setTimeout(captureThumbs,1200)}},400);
+ document.getElementById("lang-en").setAttribute("aria-pressed",LANG==="en");
+ document.getElementById("lang-te").setAttribute("aria-pressed",LANG==="te");
+ document.querySelectorAll("[data-i18n]").forEach(el=>el.textContent=t(el.dataset.i18n));
+ const h=location.hash.slice(1);let m;
+ if((m=h.match(/^part-(\d+)$/))){app.innerHTML=partView(+m[1]);window.scrollTo(0,0)}
+ else if((m=h.match(/^topic-(\d+)$/))){app.innerHTML=topicView(+m[1]);window.scrollTo(0,0)}
+ else{const dv=(h.match(/^3d-(\w+)$/)||[])[1];app.innerHTML=home();showSpot("court");showCamp("east");stars();mount3D();if(dv){window.scrollTo(0,0);setTimeout(()=>dive(dv),700)}
+   if(["stage","plan","roadmap","method","camp"].includes(h))requestAnimationFrame(()=>document.getElementById(h)?.scrollIntoView())}
+ bindView();
+}
+function go(r){if(location.hash.slice(1)===r)render();else location.hash=r;if(!["stage","plan","roadmap","method","camp"].includes(r))window.scrollTo(0,0)}
+function bindView(){
+ const q=document.getElementById("q");
+ if(q)q.addEventListener("input",()=>{
+  const s=q.value.trim().toLowerCase(),box=document.getElementById("results"),parts=document.getElementById("parts");
+  if(!s){box.hidden=true;parts.hidden=false;return}
+  const hits=ALL.filter(a=>(a.en+" "+a.te+" "+a.refs+" "+a.n).toLowerCase().includes(s));
+  box.hidden=false;parts.hidden=true;
+  box.innerHTML=hits.length?hits.map(a=>`<button class="result" data-go="topic-${a.n}"><span class="mono">${a.n}</span><span>${esc(T(a))} <span style="color:var(--muted);font-size:14px">· ${t("part")} ${a.part.n}</span></span></button>`).join(""):`<p style="color:var(--muted)">No topic matches “${esc(q.value)}”. Try a book name like “Lev” or a word like “altar”.</p>`;
+ });
+ const db=document.getElementById("done-btn");
+ if(db)db.onclick=()=>{const n=+location.hash.match(/\d+/)[0];DONE.has(n)?DONE.delete(n):DONE.add(n);store.set("tab_done",[...DONE]);db.setAttribute("aria-pressed",DONE.has(n));db.textContent=DONE.has(n)?t("marked"):t("mark")};
+ const nt=document.getElementById("note");
+ if(nt)nt.oninput=()=>store.set("tab_note_"+location.hash.match(/\d+/)[0],nt.value);
+ const wn=document.getElementById("walk-next"),wp=document.getElementById("walk-prev");
+ if(wn){wn.onclick=()=>{walkI=Math.min(PATH.length-1,walkI+1);showSpot(PATH[walkI]);wn.textContent=(walkI===PATH.length-1?"✓ ":"")+t("next")+" →"};
+  wp.onclick=()=>{walkI=Math.max(0,walkI-1);showSpot(PATH[walkI])}}
+}
+document.addEventListener("click",e=>{
+ if(e.target.closest("[data-close-ref]")||e.target===document.getElementById("ref-modal")){closeRef();return}
+ if(e.target.closest("#ref-btn,#ref-nav")){openRef();return}
+ const ac=e.target.closest("[data-act]");if(ac){const a=ac.dataset.act;if(a==="close")overview();else if(a==="prev")nextSpot(-1);else if(a==="next")nextSpot(1);return}
+ const sp=e.target.closest("[data-spot]");if(sp&&document.getElementById("stage")){dive(sp.dataset.spot);return}
+ const vw=e.target.closest("[data-view]");if(vw&&CUR&&G){G.idleAt=performance.now()+1e9;G.tw=null;fly(viewOf(CUR,vw.dataset.view),1300);return}
+ if(e.target.closest("#t-cut")){if(G)setCut(!G.cut);return}
+ if(e.target.closest("#t-reset")){overview();return}
+ const g=e.target.closest("[data-go]");if(g){e.preventDefault();go(g.dataset.go);return}
+ const s=e.target.closest("[data-scroll]");if(s){const id=s.dataset.scroll;if(document.getElementById(id))document.getElementById(id).scrollIntoView({behavior:"smooth"});else{location.hash=id}return}
+ const h=e.target.closest(".hs");if(h){walkI=PATH.indexOf(h.dataset.k);showSpot(h.dataset.k);return}
+ const tr=e.target.closest(".tribe");if(tr)showCamp(tr.dataset.side);
+});
+document.addEventListener("keydown",e=>{const tr=e.target.closest?.(".tribe");if(tr&&(e.key==="Enter"||e.key===" ")){e.preventDefault();showCamp(tr.dataset.side)}});
+document.getElementById("lang-en").onclick=()=>{LANG="en";store.set("tab_lang",LANG);render()};
+document.getElementById("lang-te").onclick=()=>{LANG="te";store.set("tab_lang",LANG);render()};
+window.addEventListener("hashchange",render);
+document.addEventListener("keydown",e=>{
+ const m=document.getElementById("ref-modal");
+ if(e.key==="Escape"){if(m&&!m.hidden)closeRef();else if(MODE!=="overview"&&document.getElementById("stage"))overview();return}
+ if(document.getElementById("stage")&&MODE==="focus"&&!/INPUT|TEXTAREA/.test((e.target||{}).tagName||"")){if(e.key==="ArrowRight")nextSpot(1);if(e.key==="ArrowLeft")nextSpot(-1)}
+});
+/* night-sky background with dunes, a far-off camp and the pillar of fire */
+function buildBg(){
+ let r=7;const R=()=>(r=(r*16807)%2147483647)/2147483647;
+ let st="";for(let i=0;i<110;i++)st+=`<circle cx="${(R()*1600)|0}" cy="${(R()*520)|0}" r="${(R()*1.5+.4).toFixed(1)}" fill="#fff" opacity="${(R()*.6+.25).toFixed(2)}"/>`;
+ let tents="";for(let i=0;i<46;i++){const x=980+R()*520,y=760+R()*70,s=.5+R()*.9;tents+=`<path d="M${(x-14*s).toFixed(0)} ${y.toFixed(0)}L${x.toFixed(0)} ${(y-18*s).toFixed(0)}L${(x+14*s).toFixed(0)} ${y.toFixed(0)}Z" fill="#071545" opacity=".8"/>`}
+ document.getElementById("bg").innerHTML=`<svg viewBox="0 0 1600 900" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><defs><radialGradient id="bgGlow"><stop offset="0" stop-color="#ffc870" stop-opacity=".55"/><stop offset="1" stop-color="#ffc870" stop-opacity="0"/></radialGradient><linearGradient id="bgPillar" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#ffb35a" stop-opacity=".55"/><stop offset="1" stop-color="#ff9a40" stop-opacity="0"/></linearGradient></defs>${st}<ellipse cx="1240" cy="760" rx="420" ry="160" fill="url(#bgGlow)"/><path d="M1205 760L1180 120H1300L1275 760Z" fill="url(#bgPillar)"/><path d="M0 760Q260 690 520 740T1040 730T1600 750V900H0Z" fill="#12388f" opacity=".7"/><path d="M0 800Q300 740 600 790T1200 780T1600 800V900H0Z" fill="#0b2a78" opacity=".85"/>${tents}<rect x="1195" y="752" width="90" height="26" fill="#071545"/><path d="M0 850Q400 800 800 840T1600 830V900H0Z" fill="#061c5a"/></svg>`;
+}
+buildBg();
+
+/* hero: pillar-of-fire night sky with drifting embers */
+let raf;
+function stars(){
+ const c=document.getElementById("stars");if(!c)return;cancelAnimationFrame(raf);
+ const x=c.getContext("2d"),dpr=Math.min(2,window.devicePixelRatio||1);
+ const size=()=>{c.width=c.offsetWidth*dpr;c.height=c.offsetHeight*dpr};size();
+ const P=Array.from({length:90},()=>({x:Math.random(),y:Math.random(),r:Math.random()*1.6+.3,v:Math.random()*.0006+.0002,a:Math.random()}));
+ const still=matchMedia("(prefers-reduced-motion: reduce)").matches;
+ (function f(){x.clearRect(0,0,c.width,c.height);
+  const gr=x.createRadialGradient(c.width*.82,c.height,0,c.width*.82,c.height,c.height*1.1);gr.addColorStop(0,"rgba(217,140,60,.35)");gr.addColorStop(1,"rgba(217,140,60,0)");x.fillStyle=gr;x.fillRect(0,0,c.width,c.height);
+  for(const p of P){if(!still){p.y-=p.v;if(p.y<0)p.y=1}x.globalAlpha=.4+.6*Math.abs(Math.sin(p.a+=.01));x.fillStyle="#f0d58a";x.beginPath();x.arc(p.x*c.width,p.y*c.height,p.r*dpr,0,7);x.fill()}
+  x.globalAlpha=1;if(!still&&document.getElementById("stars")===c)raf=requestAnimationFrame(f)})();
+}
+/* ================= 3D EXPLORER · CONTENT =================
+   cam: [targetX, targetY, targetZ, distance, azimuthDeg, elevationDeg]  (1 unit = 1 cubit, east = +x)
+   cut: true = the tent opens (roof and south wall hidden) so the inside can be seen. */
+const SP=[
+{id:"pillar",n:1,en:"Pillar of Cloud & Fire",te:"మేఘ స్తంభము · అగ్ని స్తంభము",topic:49,cut:false,cam:[-17,24,0,92,22,7],mark:[-17,36,0],
+ ref:"Exodus 13:21–22; 40:34–38",
+ sum:"God's visible presence over the Tabernacle: a cloud by day and fire by night.",
+ teS:"పగలు మేఘ స్తంభము, రాత్రి అగ్ని స్తంభము దేవుని సన్నిధిని చూపిస్తూ ఇశ్రాయేలును నడిపించాయి.",
+ facts:[["Seen as","Cloud by day, fire by night"],["Position","Over the Tabernacle"],["Purpose","Guided Israel's journey"],["Lasted","All the wilderness years"]],
+ what:"On the day Moses finished the work, the cloud covered the tent and the glory of the LORD filled the Tabernacle (Ex 40:34). From then on the cloud rested on it by day, and fire was in it by night, in the sight of all Israel (Ex 40:38).",
+ how:"When the cloud lifted, Israel broke camp and followed. When it settled, they stayed, whether for two days, a month or a year (Num 9:17–22). The camp moved only at God's signal.",
+ meaning:"The text says plainly that this was the LORD's presence and guidance. Traditional reading: God leads His people step by step, and they rest when He rests.",
+ christ:"Jesus said, “I am the light of the world; whoever follows me will not walk in darkness” (John 8:12). The Spirit now leads God's people (Rom 8:14).",
+ today:"Do we wait for God's direction before we move? The camp did not choose its own route.",
+ verses:["Ex 13:21–22","Ex 40:34–38","Num 9:15–23","Neh 9:12","John 8:12"]},
+{id:"court",n:2,en:"The Outer Court",te:"బయటి ఆవరణము",topic:9,cut:false,cam:[0,2,0,98,58,32],mark:[0,7,-25],
+ ref:"Exodus 27:9–19; 38:9–20",
+ sum:"A 100 × 50 cubit enclosure of white linen that set holy ground apart from the camp.",
+ teS:"తెల్లని సన్నపు నార తెరలు గుడార ఆవరణను శిబిరం నుండి వేరుచేసి పరిశుద్ధ స్థలాన్ని సూచించాయి.",
+ facts:[["Size","100 × 50 cubits (about 45 × 22.5 m)"],["Hangings","Fine twined linen, 5 cubits high"],["Pillars","On bronze bases, with silver hooks and bands"],["Pegs","Bronze (Ex 27:19)"]],
+ what:"A rectangle with linen hangings 5 cubits high, hung on pillars set in bronze bases, with silver hooks and bands (Ex 27:9–18). Pegs and cords held it steady, and all the pegs were bronze (Ex 27:19).",
+ how:"Every Israelite who brought an offering came as far as the court. Only the priests went beyond the altar and laver into the tent.",
+ meaning:"The wall was tall enough to hide the inside from the camp, so the holiness of God could not be taken lightly. Traditional reading: the white linen points to righteousness (Rev 19:8).",
+ christ:"The wall has one gate, as there is one way to the Father (John 14:6).",
+ today:"Do we come to God with reverence, or do we treat holy things casually?",
+ verses:["Ex 27:9–19","Ex 38:9–20","Ps 100:4","Rev 19:8"]},
+{id:"gate",n:3,en:"The Gate",te:"ద్వారము",topic:8,cut:false,cam:[50,2.6,0,30,4,10],mark:[50,7,0],
+ ref:"Exodus 27:16; 38:18",
+ sum:"The only entrance, 20 cubits wide, woven in blue, purple and scarlet.",
+ teS:"ఒక్కటే ద్వారము: నీలం, ధూమ్రం, రక్తవర్ణం, సన్నపు నారతో నేసిన తెర. యేసే ద్వారము.",
+ facts:[["Width","20 cubits (about 9 m)"],["Colours","Blue, purple, scarlet, fine linen"],["Pillars","Four, on bronze bases"],["Faces","East"]],
+ what:"A screen of blue, purple and scarlet yarn and fine twined linen, the work of an embroiderer, hung on four pillars (Ex 27:16).",
+ how:"Worshippers came in from the east with their offering, walking west toward the presence of God.",
+ meaning:"The text gives one entrance for everyone. Traditional reading: the three colours at the door point to the King, His royal glory and His sacrifice.",
+ christ:"“I am the door. If anyone enters by me, he will be saved” (John 10:9).",
+ today:"Have we come in through the door God provided?",
+ verses:["Ex 27:13–16","Ex 38:18","John 10:7–9","John 14:6"]},
+{id:"altar",n:4,en:"The Bronze Altar",te:"దహనబలిపీఠము",topic:11,cut:false,cam:[28,1.8,0,13,32,22],mark:[28,6,0],
+ ref:"Exodus 27:1–8; 38:1–7; Leviticus 1; 6:8–13",
+ sum:"The first object inside the gate, where sacrifice was burned every day.",
+ teS:"దహనబలిపీఠము గుడారములో మొదటి వస్తువు. రక్తము చిందించుట ద్వారా ప్రాయశ్చిత్తము జరిగెను.",
+ facts:[["Size","5 × 5 × 3 cubits"],["Material","Acacia wood overlaid with bronze"],["Feature","A horn on each corner"],["Fire","Kept burning continually (Lev 6:12–13)"]],
+ what:"A hollow box of acacia boards overlaid with bronze, with a horn at each corner, a bronze grating and rings for carrying poles (Ex 27:1–8). Its pots, shovels, basins, forks and fire pans were all bronze.",
+ how:"Burnt, grain, peace, sin and guilt offerings were presented here. The fire was kept burning and was not to go out (Lev 6:13). Blood from sin offerings was applied to its horns (Lev 4:25).",
+ meaning:"The text says blood on the altar makes atonement (Lev 17:11). Traditional reading: bronze, a metal tied to judgment, points to judgment falling on the substitute.",
+ christ:"“Behold, the Lamb of God, who takes away the sin of the world!” (John 1:29). Jesus suffered outside the gate to sanctify the people through His own blood (Heb 13:10–12).",
+ today:"Nobody could skip the altar. What do we bring to God in place of the sacrifice He provided?",
+ verses:["Ex 27:1–8","Ex 38:1–7","Lev 1","Lev 6:8–13","Lev 17:11","Heb 13:10–12"]},
+{id:"laver",n:5,en:"The Bronze Laver",te:"ఇత్తడి గంగాళము",topic:12,cut:false,cam:[12,1.8,0,11,30,20],mark:[12,5,0],
+ ref:"Exodus 30:17–21; 38:8",
+ sum:"A bronze basin where the priests washed before they served.",
+ teS:"యాజకులు సేవ చేయకముందు చేతులు కాళ్లు కడుగుకొనుటకు ఇత్తడి గంగాళము ఉండెను.",
+ facts:[["Size","Not given in Scripture"],["Material","Bronze, from the mirrors of the serving women (Ex 38:8)"],["Use","Washing hands and feet"],["Place","Between the altar and the tent"]],
+ what:"A bronze basin on a bronze stand (Ex 30:18). It was made from the mirrors of the women who served at the entrance (Ex 38:8). Scripture gives no dimensions.",
+ how:"Aaron and his sons washed their hands and feet before entering the tent or approaching the altar, “so that they may not die” (Ex 30:20–21).",
+ meaning:"The text makes washing a requirement for service. Traditional reading: polished bronze showed the priest his own face, a picture of self-examination.",
+ christ:"Christ cleanses His church “by the washing of water with the word” (Eph 5:26). “The one who has bathed does not need to wash, except for his feet” (John 13:10).",
+ today:"Where do we bring the daily dust of life to God? (1 John 1:9)",
+ verses:["Ex 30:17–21","Ex 38:8","Eph 5:25–27","John 13:8–10","Titus 3:5"]},
+{id:"tent",n:6,en:"The Tent & Its Coverings",te:"గుడారము మరియు దాని కప్పులు",topic:10,cut:false,cam:[-17,5,0,50,42,17],mark:[-26,11,-4],
+ ref:"Exodus 26:1–37; 36:8–38",
+ sum:"A tent of 48 gold-covered boards under four layers of curtains and skins.",
+ teS:"48 బంగారు పూత పలకలతో, నాలుగు పొరల తెరలతో కప్పబడిన గుడారము.",
+ facts:[["Size","30 × 10 × 10 cubits (about 13.5 × 4.5 × 4.5 m)"],["Boards","48 acacia boards overlaid with gold"],["Bases","96 silver sockets"],["Coverings","Four layers"]],
+ what:"Boards of acacia, each 10 cubits tall and 1½ wide, overlaid with gold and held by five bars on each side (Ex 26:15–29). Four coverings went over them: fine linen with cherubim, goats' hair, rams' skins dyed red, and a covering of tachash skins (translations vary) (Ex 26:1–14).",
+ how:"The tent was built to be taken down, carried and set up again. The Levite families carried the curtains, boards and furniture (Num 4).",
+ meaning:"The text describes plain skins outside and gold and woven glory inside. Traditional reading: God's greatest glory is often hidden from outside eyes.",
+ christ:"“The Word became flesh and dwelt among us” (John 1:14), literally “tabernacled”. Isaiah said there was nothing in His appearance to attract us (Isa 53:2).",
+ today:"Do we judge by the outside, or look for God's glory within?",
+ verses:["Ex 26:1–37","Ex 36:8–38","Num 4","Isa 53:2","John 1:14"]},
+{id:"holy",n:7,en:"The Holy Place",te:"పరిశుద్ధ స్థలము",topic:6,cut:true,cam:[-12,3,0,26,72,42],mark:[-9,10.6,0],
+ ref:"Exodus 26:33–37; 30:6–8; Leviticus 24:1–9",
+ sum:"The 20 × 10 cubit room where the priests served every day.",
+ teS:"యాజకులు ప్రతిదినము సేవ చేసిన 20×10 మూరల గది: దీపస్తంభము, సన్నిధి రొట్టెలబల్ల, ధూపవేదిక.",
+ facts:[["Size","20 × 10 × 10 cubits"],["Entrance","Screen on five gold-covered pillars (Ex 26:36–37)"],["Furniture","Lampstand, table, altar of incense"],["Who entered","Priests only"]],
+ what:"The first room of the tent. Its entrance was a screen of blue, purple and scarlet on five pillars overlaid with gold (Ex 26:36–37). The lampstand stood on the south side, the table on the north, and the altar of incense before the veil (Ex 26:35; 30:6).",
+ how:"Priests came in each morning and evening to trim the lamps and burn incense, and each Sabbath to replace the bread (Ex 30:7–8; Lev 24:8).",
+ meaning:"The text shows three continual ministries: light, bread and incense. Traditional reading: together they picture a life of fellowship with God.",
+ christ:"Jesus holds His priesthood permanently (Heb 7:24–25), and believers are “a royal priesthood” (1 Pet 2:9).",
+ today:"Light, bread and prayer. Which one do we neglect?",
+ verses:["Ex 26:33–37","Ex 30:6–8","Lev 24:1–9","Heb 9:2, 6"]},
+{id:"lamp",n:8,en:"The Golden Lampstand",te:"బంగారు దీపస్తంభము",topic:13,cut:true,cam:[-12,2.6,4,9.5,16,18],mark:[-12,6.6,4],
+ ref:"Exodus 25:31–40; 27:20–21; 37:17–24; Leviticus 24:1–4",
+ sum:"One piece of hammered gold with seven lamps, the only light in the Holy Place.",
+ teS:"శుద్ధ బంగారంతో కొట్టి చేసిన ఏడు దీపాల స్తంభము పరిశుద్ధ స్థలములోని ఏకైక వెలుగు.",
+ facts:[["Weight","One talent of pure gold"],["Lamps","Seven"],["Design","Three branches on each side, almond blossoms"],["Fuel","Pure olive oil"]],
+ what:"Made from one talent of pure gold, hammered work, with six branches and a central shaft. Each branch had cups like almond blossoms, with buds and flowers (Ex 25:31–40).",
+ how:"Aaron trimmed and lit the lamps from evening to morning with pure olive oil, as a lasting statute (Ex 27:20–21; Lev 24:1–4).",
+ meaning:"The text gives no explanation, but the tent had no window, so this was the room's only light. Traditional reading: the oil is the Spirit, and the almond tree speaks of watchfulness (Jer 1:11–12).",
+ christ:"“I am the light of the world” (John 8:12). In Revelation the lampstands are the churches (Rev 1:12–20), and Jesus tells His people, “You are the light of the world” (Matt 5:14).",
+ today:"A lamp stays lit by oil, not by effort. What keeps our light burning?",
+ verses:["Ex 25:31–40","Ex 27:20–21","Ex 37:17–24","Lev 24:1–4","Zech 4:1–6","Rev 1:12–20"]},
+{id:"table",n:9,en:"The Table of Showbread",te:"సన్నిధి రొట్టెల బల్ల",topic:14,cut:true,cam:[-12,1.6,-4,9,16,20],mark:[-12,5,-4],
+ ref:"Exodus 25:23–30; Leviticus 24:5–9",
+ sum:"A gold-covered table holding twelve loaves before the LORD.",
+ teS:"పన్నెండు రొట్టెలు దేవుని సన్నిధిలో ఎల్లప్పుడు ఉంచబడిన బంగారు పూత బల్ల.",
+ facts:[["Size","2 × 1 × 1½ cubits"],["Material","Acacia overlaid with gold"],["Bread","12 loaves in two rows of six"],["Renewed","Every Sabbath"]],
+ what:"A small table of acacia overlaid with pure gold, with a gold border, rings and poles (Ex 25:23–28). On it were dishes, pans, flagons and bowls, and the bread of the Presence.",
+ how:"Twelve loaves were set in two rows of six, with pure frankincense beside each row. Fresh bread replaced the old every Sabbath, and the priests ate it in a holy place (Lev 24:5–9).",
+ meaning:"“Bread of the Presence” literally means “bread of the face”. Traditional reading: twelve loaves for twelve tribes show God providing for all His people and meeting with them.",
+ christ:"“I am the bread of life; whoever comes to me shall not hunger” (John 6:35).",
+ today:"How often do we come to be fed by God, and not only to serve Him?",
+ verses:["Ex 25:23–30","Lev 24:5–9","1 Sam 21:1–6","John 6:35, 48–51"]},
+{id:"incense",n:10,en:"The Altar of Incense",te:"ధూపవేదిక",topic:15,cut:true,cam:[-19.5,1.8,0,9,22,20],mark:[-19.5,5.2,0],
+ ref:"Exodus 30:1–10, 34–38",
+ sum:"A small gold altar before the veil where sweet incense rose morning and evening.",
+ teS:"తెర ముందు ఉన్న ధూపవేదికపై ప్రతి ఉదయం సాయంత్రం సువాసనగల ధూపము అర్పించబడెను.",
+ facts:[["Size","1 × 1 × 2 cubits"],["Material","Acacia overlaid with gold"],["Incense","Four spices in equal parts (Ex 30:34)"],["Offered","Morning and evening"]],
+ what:"A square altar with four horns, a gold top and border, rings and poles (Ex 30:1–5). The incense was stacte, onycha, galbanum and pure frankincense in equal parts (Ex 30:34–35). It was not to be made for any other use (Ex 30:37–38).",
+ how:"Aaron burned incense when he trimmed the lamps, each morning and evening (Ex 30:7–8). Once a year blood was applied to its horns (Ex 30:10). Zechariah was serving here when Gabriel appeared to him (Luke 1:8–11).",
+ meaning:"The Bible links incense with prayer (Ps 141:2; Rev 5:8; 8:3–4). Traditional reading: the altar stands nearest the Most Holy Place because prayer brings us to God's throne.",
+ christ:"Christ “always lives to make intercession” for His people (Heb 7:25).",
+ today:"Do our prayers rise as a daily habit, morning and evening?",
+ verses:["Ex 30:1–10","Ex 30:34–38","Ps 141:2","Luke 1:8–11","Heb 7:25","Rev 8:3–4"]},
+{id:"veil",n:11,en:"The Veil",te:"అడ్డతెర",topic:45,cut:true,cam:[-22,5,0,17,4,8],mark:[-22,10.8,0],
+ ref:"Exodus 26:31–35; Matthew 27:51; Hebrews 10:19–20",
+ sum:"The woven curtain that separated the Holy Place from the Most Holy Place.",
+ teS:"పరిశుద్ధ స్థలమును అతి పరిశుద్ధ స్థలమును వేరుచేసిన తెర. యేసు మరణించినప్పుడు అది పైనుండి క్రిందికి చినిగెను.",
+ facts:[["Colours","Blue, purple, scarlet, fine linen"],["Design","Cherubim woven in"],["Hung on","Four gold-covered pillars, silver sockets"],["Divides","Holy Place from Most Holy Place"]],
+ what:"A veil of blue, purple and scarlet yarn and fine twined linen, with cherubim skilfully worked, hung on four pillars of acacia overlaid with gold, standing on silver sockets (Ex 26:31–33).",
+ how:"It hid the Ark from sight. Only the High Priest passed through it, once a year on the Day of Atonement, and he carried blood (Lev 16:2; Heb 9:7).",
+ meaning:"The text says the Holy Spirit showed that the way into the holy places was not yet open while the first tent stood (Heb 9:8).",
+ christ:"When Jesus died, “the curtain of the temple was torn in two, from top to bottom” (Matt 27:51). We now enter “through the curtain, that is, through his flesh” (Heb 10:19–20).",
+ today:"The way is open. Do we come with confidence, or do we still stand at a distance?",
+ verses:["Ex 26:31–35","Lev 16:2","Matt 27:50–51","Heb 9:8","Heb 10:19–22"]},
+{id:"ark",n:12,en:"The Ark of the Covenant",te:"నిబంధన మందసము",topic:16,cut:true,cam:[-27,1.4,0,8.5,70,22],mark:[-27,4.6,0],
+ ref:"Exodus 25:10–16; 37:1–5; Deuteronomy 10:1–5; Hebrews 9:4",
+ sum:"The gold-covered chest that held the covenant, the footstool of God's throne.",
+ teS:"ఆజ్ఞల పలకలు, మన్నా పాత్ర, అహరోను కర్ర ఉన్న బంగారు పూత నిబంధన మందసము.",
+ facts:[["Size","2½ × 1½ × 1½ cubits (about 112 × 68 × 68 cm)"],["Material","Acacia, overlaid with gold inside and out"],["Carried by","Four rings and two poles that stayed in place"],["Contents","Tablets, jar of manna, Aaron's rod (Heb 9:4)"]],
+ what:"A chest of acacia overlaid with pure gold inside and out, with a gold molding, four gold rings and two poles that were never to be removed (Ex 25:10–15). The testimony, the two tablets of the law, was placed inside (Ex 25:16; Deut 10:1–5).",
+ how:"It stood in the Most Holy Place, seen only by the High Priest. On the march the Kohathite Levites carried it by the poles, covered (Num 4:5–6, 15). David called it God's footstool (1 Chr 28:2).",
+ meaning:"Hebrews 9:4 lists what it held: the tablets, the jar of manna and Aaron's rod. Traditional reading: law, provision and priesthood are all kept beneath the mercy seat.",
+ christ:"Christ fulfilled the law (Matt 5:17; Rom 10:4). He is the bread from heaven (John 6:51) and a priest who lives forever (Heb 7:24).",
+ today:"God's law is no longer hidden in a box. He writes it on our hearts (Heb 8:10).",
+ verses:["Ex 25:10–22","Ex 37:1–9","Deut 10:1–5","1 Chr 28:2","Heb 8:10","Heb 9:4"]},
+{id:"mercy",n:13,en:"The Mercy Seat",te:"కరుణాపీఠము",topic:17,cut:true,cam:[-27,2.3,0,5.8,58,28],mark:[-27,6,0],
+ ref:"Exodus 25:17–22; Leviticus 16:13–15; Romans 3:25",
+ sum:"The pure gold lid where God met Israel and where atoning blood was sprinkled.",
+ teS:"కరుణాపీఠము: శుద్ధ బంగారు మూత; ఇక్కడ రక్తము చిలకరింపబడి దేవుడు ఇశ్రాయేలును కలిసెను.",
+ facts:[["Size","2½ × 1½ cubits"],["Material","Pure gold"],["Cherubim","Two, hammered from the same piece"],["Promise","“There I will meet with you” (Ex 25:22)"]],
+ what:"A lid of pure gold with two cherubim of hammered gold at its ends, their wings spread upward, covering the seat and facing each other (Ex 25:17–20).",
+ how:"On the Day of Atonement the High Priest sprinkled blood on and in front of it seven times (Lev 16:14–15). God said He would speak with Moses from above it, between the cherubim (Ex 25:22; Num 7:89).",
+ meaning:"The Hebrew word kapporet is connected with atonement, or covering. Paul uses the matching Greek word, hilasterion, of Christ in Romans 3:25, and Hebrews 9:5 uses it for the mercy seat.",
+ christ:"God put Christ forward “as a propitiation by his blood” (Rom 3:25). The place where the law lay beneath became the place of mercy.",
+ today:"God chose to meet His people where blood covered the law. Do we stand before Him on our record, or on His mercy?",
+ verses:["Ex 25:17–22","Lev 16:13–15","Num 7:89","Rom 3:25","Heb 9:5"]}
+];
+const OVERVIEW={t:[-5,4,0],d:138,az:38,el:21};
+
+/* ================= 3D EXPLORER · SCENE & INTERACTION ================= */
+const D2R=Math.PI/180;
+let G=null,G_fail=false,MODE="overview",CUR=null;
+const THUMBS={};            // THUMBS[spotId][view] = jpeg data URL, rendered from the 3D model
+const VIEWKEYS=[["front","Front"],["side","Side"],["top","Above"],["close","Close-up"]];
+
+function stageHTML(){
+ const te=LANG==="te";
+ return `<section class="stage" id="stage" aria-label="${te?"3D గుడారము":"3D Tabernacle"}">
+  <div class="stage-canvas" id="stage-canvas"></div>
+  <div class="stage-shade"></div>
+  <div class="markers" id="markers"></div>
+  <div class="dive-fx" id="divefx"></div>
+  <div class="stage-title" id="stage-title">
+   <div class="kicker">${te?"ఆకృతి":"The Blueprint"}</div>
+   <h1 class="gold-title">${te?"దేవుని గుడారము":"The Tabernacle of God"}</h1>
+   <h2 class="sub">${te?"ఆరాధనకు దైవిక ఆకృతి":"The Divine Blueprint of Worship"}</h2>
+   <p class="tag">${te?"దేవుని నివాసస్థలములో క్రీస్తును కనుగొనుట":"Discovering Christ in God's Dwelling Place"}</p>
+   <div class="orn" aria-hidden="true"><i></i><b></b><i></i></div>
+   <p class="hint">${te?"మెరిసే సంఖ్యపై నొక్కండి లేదా లాగి తిప్పండి.":"Tap a glowing number to dive in, or drag to turn the model."}</p>
+   <div class="cta"><button class="btn" data-spot="gate">${te?"ద్వారము నుండి ప్రవేశించండి":"Enter through the Gate"}</button><button class="btn ghost" data-scroll="roadmap">${te?"అధ్యయన మార్గం":"Study roadmap"}</button></div>
+  </div>
+  <div class="stage-tools" id="stage-tools">
+   <button class="tool" id="t-cut" aria-pressed="false" title="${te?"గుడారం తెరువు":"Open the tent to see inside"}"><span>◐</span> ${te?"గుడారం తెరువు":"Open the tent"}</button>
+   <button class="tool" id="t-reset"><span>⟲</span> ${te?"మొత్తం చూడు":"Full view"}</button>
+   <button class="ref-icon" id="ref-btn" aria-label="${te?"మూల చిత్రం":"Reference diagram"}"><img id="ref-thumb" alt="" hidden><span class="ph" id="ref-ph">▦</span><em>${te?"చిత్రం":"Diagram"}</em></button>
+  </div>
+  <aside class="panel" id="panel" aria-live="polite" aria-label="Details"></aside>
+  <nav class="chips" id="chips" aria-label="${te?"గుడారపు భాగాలు":"Parts of the Tabernacle"}">${SP.map(s=>`<button class="chip3" data-spot="${s.id}"><b>${s.n}</b><span>${esc(te?s.te.split(" · ")[0]:s.en)}</span></button>`).join("")}</nav>
+ </section>`;
+}
+
+/* ---------- helpers ---------- */
+const ease=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;
+const angLerp=(a,b,t)=>{let d=((b-a+Math.PI)%(2*Math.PI)+2*Math.PI)%(2*Math.PI)-Math.PI;return a+d*t};
+const camOf=(s)=>({t:[s.cam[0],s.cam[1],s.cam[2]],d:s.cam[3],az:s.cam[4]*D2R,el:s.cam[5]*D2R});
+function viewOf(s,k){
+ const c=camOf(s);
+ if(k==="side")c.az+=75*D2R;
+ if(k==="top"){c.el=76*D2R;c.d*=1.25}
+ if(k==="close"){c.d*=.58;c.el=Math.max(c.el*.8,10*D2R)}
+ return c;
+}
+
+/* ---------- build the scene ---------- */
+function ensure3D(){
+ if(G||G_fail)return G;
+ try{if(!window.THREE)throw new Error("three.js not loaded");G=build3D()}catch(e){console.warn("3D unavailable:",e);G=null;G_fail=true}
+ return G;
+}
+function build3D(){
+ const T=THREE;
+ const canvas=document.createElement("canvas");
+ const renderer=new T.WebGLRenderer({canvas,antialias:true,powerPreference:"high-performance"});
+ renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,1.75));
+ renderer.outputEncoding=T.sRGBEncoding;renderer.toneMapping=T.ACESFilmicToneMapping;renderer.toneMappingExposure=.98;
+ renderer.shadowMap.enabled=true;renderer.shadowMap.type=T.PCFSoftShadowMap;
+ const scene=new T.Scene();scene.fog=new T.FogExp2(0x2a56a8,.0026);
+ const camera=new T.PerspectiveCamera(46,16/9,.1,3200);
+
+ /* textures drawn in code */
+ const rnd=(()=>{let s=12345;return()=>(s=(s*16807)%2147483647)/2147483647})();
+ const ctex=(w,h,draw,rx=1,ry=1)=>{const c=document.createElement("canvas");c.width=w;c.height=h;draw(c.getContext("2d"),w,h);const t=new T.CanvasTexture(c);t.wrapS=t.wrapT=T.RepeatWrapping;t.repeat.set(rx,ry);t.encoding=T.sRGBEncoding;t.anisotropy=4;return t};
+ const rep=(t,x,y)=>{const c=t.clone();c.repeat.set(x,y);c.needsUpdate=true;return c};
+ const tSand=ctex(512,512,(g,w,h)=>{g.fillStyle="#a98d62";g.fillRect(0,0,w,h);for(let i=0;i<60;i++){const x=rnd()*w,y=rnd()*h,r=40+rnd()*90,gr=g.createRadialGradient(x,y,0,x,y,r);const l=rnd()>.5;gr.addColorStop(0,l?"rgba(214,184,128,.13)":"rgba(70,52,34,.12)");gr.addColorStop(1,"rgba(0,0,0,0)");g.fillStyle=gr;g.fillRect(0,0,w,h)}for(let i=0;i<9000;i++){g.fillStyle=rnd()>.5?"rgba(240,215,160,.35)":"rgba(60,44,28,.35)";g.fillRect(rnd()*w,rnd()*h,1.4,1.4)}},90,90);
+ const tLinen=ctex(256,256,(g,w,h)=>{g.fillStyle="#efe9d8";g.fillRect(0,0,w,h);for(let x=0;x<w;x+=64){const gr=g.createLinearGradient(x,0,x+64,0);gr.addColorStop(0,"rgba(120,110,90,.28)");gr.addColorStop(.5,"rgba(255,255,255,.12)");gr.addColorStop(1,"rgba(120,110,90,.22)");g.fillStyle=gr;g.fillRect(x,0,64,h)}g.strokeStyle="rgba(120,105,80,.12)";for(let i=0;i<w;i+=3){g.beginPath();g.moveTo(i,0);g.lineTo(i,h);g.stroke();g.beginPath();g.moveTo(0,i);g.lineTo(w,i);g.stroke()}});
+ const tStripe=ctex(512,256,(g,w,h)=>{const C=["#27489a","#6a3a8c","#a3281f","#f1ead6"];const bw=w/16;for(let i=0;i<16;i++){g.fillStyle=C[i%4];g.fillRect(i*bw,0,bw,h)}g.strokeStyle="rgba(0,0,0,.14)";for(let i=0;i<w;i+=3){g.beginPath();g.moveTo(i,0);g.lineTo(i,h);g.stroke()}for(let i=0;i<h;i+=3){g.beginPath();g.moveTo(0,i);g.lineTo(w,i);g.stroke()}g.fillStyle="rgba(230,190,80,.8)";for(let i=0;i<8;i++)g.fillRect(i*bw*2+bw*.45,0,bw*.1,h)});
+ const tBoards=ctex(1024,512,(g,w,h)=>{const n=20,bw=w/n;for(let i=0;i<n;i++){const gr=g.createLinearGradient(i*bw,0,(i+1)*bw,0);gr.addColorStop(0,"#9c7618");gr.addColorStop(.35,"#e9c862");gr.addColorStop(.65,"#d6ae3c");gr.addColorStop(1,"#8c6812");g.fillStyle=gr;g.fillRect(i*bw,0,bw,h);g.fillStyle="rgba(60,36,0,.65)";g.fillRect(i*bw,0,3,h)}g.fillStyle="rgba(70,45,0,.5)";for(let k=1;k<=5;k++)g.fillRect(0,h*k/6-3,w,6)});
+ const tLeather=ctex(256,256,(g,w,h)=>{g.fillStyle="#54453a";g.fillRect(0,0,w,h);for(let i=0;i<5000;i++){g.fillStyle=rnd()>.5?"rgba(130,110,90,.22)":"rgba(20,14,10,.3)";g.fillRect(rnd()*w,rnd()*h,2,2)}g.strokeStyle="rgba(20,14,10,.5)";for(let i=1;i<4;i++){g.beginPath();g.moveTo(0,i*64);g.lineTo(w,i*64);g.stroke()}},6,2);
+ const tRug=ctex(256,256,(g,w,h)=>{g.fillStyle="#2c1c3a";g.fillRect(0,0,w,h);g.strokeStyle="#a3281f";g.lineWidth=6;g.strokeRect(14,14,w-28,h-28);g.strokeStyle="#c9a43a";g.lineWidth=2;g.strokeRect(30,30,w-60,h-60)},12,4);
+ const spriteTex=(stops,sz=128)=>ctex(sz,sz,(g,w,h)=>{const gr=g.createRadialGradient(w/2,h/2,0,w/2,h/2,w/2);stops.forEach(([o,c])=>gr.addColorStop(o,c));g.fillStyle=gr;g.fillRect(0,0,w,h)});
+ const tGlow=spriteTex([[0,"rgba(255,244,200,1)"],[.3,"rgba(255,200,110,.5)"],[1,"rgba(255,170,60,0)"]]);
+ const tSmoke=spriteTex([[0,"rgba(235,235,250,.55)"],[1,"rgba(235,235,250,0)"]]);
+ const tFlame=ctex(128,256,(g,w,h)=>{const gr=g.createRadialGradient(w/2,h*.7,2,w/2,h*.62,h*.5);gr.addColorStop(0,"rgba(255,250,200,1)");gr.addColorStop(.35,"rgba(255,170,60,.9)");gr.addColorStop(1,"rgba(255,90,20,0)");g.fillStyle=gr;g.save();g.translate(w/2,h*.7);g.scale(.45,1);g.translate(-w/2,-h*.7);g.fillRect(0,0,w,h);g.restore()});
+ const tPillar=ctex(8,256,(g,w,h)=>{const gr=g.createLinearGradient(0,h,0,0);gr.addColorStop(0,"rgba(255,200,110,.95)");gr.addColorStop(.35,"rgba(255,140,50,.55)");gr.addColorStop(1,"rgba(255,110,40,0)");g.fillStyle=gr;g.fillRect(0,0,w,h)});
+ tPillar.wrapS=tPillar.wrapT=T.ClampToEdgeWrapping;
+
+ /* sky and image-based light */
+ const skyMat=()=>new T.ShaderMaterial({side:T.BackSide,depthWrite:false,fog:false,uniforms:{},
+  vertexShader:"varying vec3 vP;void main(){vP=position;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.0);}",
+  fragmentShader:"varying vec3 vP;void main(){vec3 d=normalize(vP);float h=clamp(d.y,-0.2,1.0);vec3 hor=vec3(0.32,0.48,0.82);vec3 mid=vec3(0.07,0.20,0.52);vec3 top=vec3(0.012,0.035,0.13);vec3 c=mix(hor,mid,smoothstep(0.0,0.3,h));c=mix(c,top,smoothstep(0.25,0.95,h));float g=pow(max(dot(d,normalize(vec3(-0.95,0.08,0.25))),0.0),6.0);c+=vec3(0.95,0.55,0.25)*g*0.42;gl_FragColor=vec4(c,1.0);}"});
+ const sky=new T.Mesh(new T.SphereGeometry(1600,32,16),skyMat());sky.renderOrder=-1;scene.add(sky);
+ /* simple gradient cube map for reflections on gold and bronze */
+ {const face=(kind)=>{const c=document.createElement("canvas");c.width=c.height=128;const g=c.getContext("2d");
+   if(kind==="py"){g.fillStyle="#0a1c58";g.fillRect(0,0,128,128)}
+   else if(kind==="ny"){g.fillStyle="#7a6648";g.fillRect(0,0,128,128)}
+   else{const gr=g.createLinearGradient(0,0,0,128);gr.addColorStop(0,"#0d2872");gr.addColorStop(.42,"#3a68c4");gr.addColorStop(.5,"#a9c4ff");gr.addColorStop(.52,"#8a7658");gr.addColorStop(1,"#6a5a42");g.fillStyle=gr;g.fillRect(0,0,128,128);
+    if(kind==="nx"){const r=g.createRadialGradient(64,66,0,64,66,70);r.addColorStop(0,"rgba(255,200,120,1)");r.addColorStop(1,"rgba(255,160,60,0)");g.fillStyle=r;g.fillRect(0,0,128,128)}}
+   return c};
+  const cube=new T.CubeTexture(["px","nx","py","ny","pz","nz"].map(face));cube.encoding=T.sRGBEncoding;cube.needsUpdate=true;scene.environment=cube}
+ {const n=1400,p=new Float32Array(n*3);for(let i=0;i<n;i++){const th=rnd()*Math.PI*2,ph=Math.acos(.1+rnd()*.9),r=1500;p[i*3]=r*Math.sin(ph)*Math.cos(th);p[i*3+1]=r*Math.cos(ph);p[i*3+2]=r*Math.sin(ph)*Math.sin(th)}
+  const g=new T.BufferGeometry();g.setAttribute("position",new T.BufferAttribute(p,3));scene.add(new T.Points(g,new T.PointsMaterial({color:0xfff4d8,size:3.2,sizeAttenuation:false,fog:false,transparent:true,opacity:.85,depthWrite:false})))}
+
+ /* lights */
+ scene.add(new T.HemisphereLight(0x8fb2ff,0x6e5c42,.8));
+ const sun=new T.DirectionalLight(0xffdca8,2.5);sun.position.set(70,80,70);sun.castShadow=true;sun.shadow.mapSize.set(2048,2048);
+ Object.assign(sun.shadow.camera,{left:-75,right:75,top:75,bottom:-75,near:10,far:260});sun.shadow.bias=-.0004;scene.add(sun);
+ const rim=new T.DirectionalLight(0x7aa2ff,1.1);rim.position.set(-90,35,-30);scene.add(rim);
+ const fireLight=new T.PointLight(0xffa04a,2.4,80);fireLight.position.set(-17,16,0);scene.add(fireLight);
+
+ /* materials */
+ const mat=(o)=>new T.MeshStandardMaterial(o);
+ const M={
+  gold:mat({color:0xe3bb50,metalness:1,roughness:.26,envMapIntensity:2.2}),
+  bronze:mat({color:0xc27b3a,metalness:.9,roughness:.36,envMapIntensity:2}),
+  goldBoth:mat({color:0xe3bb50,metalness:.85,roughness:.3,envMapIntensity:2,side:T.DoubleSide}),
+  silver:mat({color:0xd8dee6,metalness:1,roughness:.22,envMapIntensity:2}),
+  wood:mat({color:0x8e6c42,roughness:.78}),
+  board:mat({map:tBoards,metalness:.85,roughness:.36,side:T.DoubleSide}),
+  linen:mat({map:tLinen,roughness:.95,side:T.DoubleSide}),
+  stripe:mat({map:tStripe,roughness:.9,side:T.DoubleSide}),
+  leather:mat({map:tLeather,roughness:.9}),
+  rug:mat({map:tRug,roughness:1}),
+  sand:mat({map:tSand,roughness:1})
+ };
+ const add=(parent,geo,m,x=0,y=0,z=0,o={})=>{const me=new T.Mesh(geo,m);me.position.set(x,y,z);if(o.r)me.rotation.set(...o.r);me.castShadow=o.c!==false;me.receiveShadow=o.rc!==false;parent.add(me);return me};
+ const cyl=(a,b,h,s=20)=>new T.CylinderGeometry(a,b,h,s);
+ const box=(w,h,d)=>new T.BoxGeometry(w,h,d);
+ const spr=(tex,sc,x,y,z,op=1)=>{const s=new T.Sprite(new T.SpriteMaterial({map:tex,blending:T.AdditiveBlending,transparent:true,depthWrite:false,opacity:op,fog:false}));s.scale.set(sc[0],sc[1],1);s.position.set(x,y,z);return s};
+ const tag=(o,id)=>{o.traverse(n=>{n.userData.spot=id});return o};
+
+ /* ground, dunes, camp */
+ const ground=new T.Mesh(new T.PlaneGeometry(2600,2600),M.sand);ground.rotation.x=-Math.PI/2;ground.receiveShadow=true;scene.add(ground);
+ for(let i=0;i<16;i++){const a=i/16*Math.PI*2+rnd()*.2,r=520+rnd()*160;const d=new T.Mesh(new T.SphereGeometry(1,24,12),M.sand);d.scale.set(130+rnd()*90,16+rnd()*18,70+rnd()*50);d.position.set(Math.cos(a)*r,-4,Math.sin(a)*r);scene.add(d)}
+ const camp=(()=>{const geo=new T.ConeGeometry(2.5,2.7,4,1);geo.rotateY(Math.PI/4);geo.translate(0,1.35,0);const blocks=[[78,150,-48,48],[-150,-82,-48,48],[-48,48,-125,-66],[-48,48,66,125]];const pts=[];
+  blocks.forEach(([x0,x1,z0,z1])=>{for(let x=x0;x<x1;x+=6.4)for(let z=z0;z<z1;z+=6.4)pts.push([x+(rnd()-.5)*2.4,z+(rnd()-.5)*2.4])});
+  const im=new T.InstancedMesh(geo,mat({color:0xffffff,roughness:1}),pts.length);const m4=new T.Matrix4(),col=new T.Color();const tones=[0xb9a67f,0xa8956f,0x9a8866,0xc4b189,0x7c88a6];
+  pts.forEach((p,i)=>{const s=.85+rnd()*.5;m4.compose(new T.Vector3(p[0],0,p[1]),new T.Quaternion().setFromEuler(new T.Euler(0,rnd()*3,0)),new T.Vector3(s,s*(.9+rnd()*.3),s));im.setMatrixAt(i,m4);im.setColorAt(i,col.setHex(tones[(rnd()*tones.length)|0]))});
+  im.castShadow=false;scene.add(im);return im})();
+
+ /* picks only the sanctuary, never the camp */
+ const sanct=new T.Group();scene.add(sanct);
+
+ /* outer court */
+ const court=new T.Group();sanct.add(court);
+ const pil=[];for(let i=0;i<=20;i++){pil.push([-50+i*5,-25],[-50+i*5,25])}
+ for(let k=-20;k<=20;k+=5){pil.push([-50,k]);if(Math.abs(k)>=10)pil.push([50,k])}
+ const pilGroup=new T.Group();court.add(pilGroup);
+ pil.forEach(([x,z])=>{const g=new T.Group();g.position.set(x,0,z);add(g,cyl(.4,.45,.35),M.bronze,0,.17);add(g,cyl(.2,.22,5),M.wood,0,2.6);add(g,cyl(.3,.3,.3),M.silver,0,5.05);pilGroup.add(g)});
+ const lin=(w,x,y,z,ry,rx)=>{const p=new T.Mesh(new T.PlaneGeometry(w,5),new T.MeshStandardMaterial({map:rep(tLinen,w/5,1),roughness:.95,side:T.DoubleSide}));p.position.set(x,y,z);p.rotation.y=ry;p.castShadow=true;p.receiveShadow=true;court.add(p)};
+ lin(100,0,2.6,-25,0);lin(100,0,2.6,25,0);lin(50,-50,2.6,0,Math.PI/2);lin(15,50,2.6,-17.5,Math.PI/2);lin(15,50,2.6,17.5,Math.PI/2);
+ tag(court,"court");
+ const gate=new T.Group();sanct.add(gate);
+ {const p=new T.Mesh(new T.PlaneGeometry(20,5),new T.MeshStandardMaterial({map:rep(tStripe,4,1),roughness:.9,side:T.DoubleSide}));p.position.set(50,2.5,0);p.rotation.y=Math.PI/2;p.castShadow=true;gate.add(p);
+  [-3.33,3.33].forEach(z=>{const g=new T.Group();g.position.set(50,0,z);add(g,cyl(.4,.45,.35),M.bronze,0,.17);add(g,cyl(.2,.22,5),M.wood,0,2.6);add(g,cyl(.3,.3,.3),M.silver,0,5.05);gate.add(g)});
+  add(gate,box(.15,.15,20.4),M.silver,50,5.05,0)}
+ tag(gate,"gate");
+
+ /* the tent */
+ const tent=new T.Group();sanct.add(tent);
+ const plane=(w,h,m,x,y,z,r)=>{const p=new T.Mesh(new T.PlaneGeometry(w,h),m);p.position.set(x,y,z);p.rotation.set(...r);p.castShadow=true;p.receiveShadow=true;tent.add(p);return p};
+ const boardS=M.board.clone();boardS.map=rep(tBoards,1,1);const boardW=M.board.clone();boardW.map=rep(tBoards,1/3,1);
+ const northIn=plane(30,10,boardS,-17,5,-5,[0,0,0]);
+ const southIn=plane(30,10,boardS,-17,5,5,[0,Math.PI,0]);
+ plane(10,10,boardW,-32,5,0,[0,Math.PI/2,0]);
+ plane(30,10,M.leather,-17,5,-5.07,[0,Math.PI,0]);
+ const southOut=plane(30,10,M.leather,-17,5,5.07,[0,0,0]);
+ plane(10,10,M.leather,-32.07,5,0,[0,-Math.PI/2,0]);
+ const roofOut=plane(31.4,11.4,M.leather,-17,10.1,0,[-Math.PI/2,0,0]);
+ const roofIn=plane(30,10,new T.MeshStandardMaterial({map:rep(tStripe,3,1),roughness:.9,side:T.FrontSide}),-17,9.97,0,[Math.PI/2,0,0]);
+ plane(30,10,M.rug,-17,.03,0,[-Math.PI/2,0,0]).castShadow=false;
+ const screen=plane(10,10,new T.MeshStandardMaterial({map:rep(tStripe,2,1),roughness:.9,side:T.DoubleSide}),-2,5,0,[0,Math.PI/2,0]);
+ for(let z=-4;z<=4;z+=2){add(tent,cyl(.2,.2,10),M.gold,-2,5,z);add(tent,cyl(.38,.42,.3),M.bronze,-2,.15,z)}
+ tag(tent,"tent");
+ const holy=new T.Group();sanct.add(holy);       // invisible hit box for the Holy Place
+ /* veil */
+ const veil=new T.Group();sanct.add(veil);
+ {const p=new T.Mesh(new T.PlaneGeometry(10,10),new T.MeshStandardMaterial({map:rep(tStripe,2,1),roughness:.9,side:T.DoubleSide}));p.position.set(-22,5,0);p.rotation.y=Math.PI/2;p.castShadow=true;veil.add(p);
+  [-4.5,-1.5,1.5,4.5].forEach(z=>{add(veil,cyl(.18,.18,10),M.gold,-22,5,z);add(veil,cyl(.34,.38,.3),M.silver,-22,.15,z)});
+  for(const z of[-2.4,2.4]){const cs=new T.Mesh(new T.PlaneGeometry(2.2,3.6),new T.MeshBasicMaterial({color:0xe9c35a,transparent:true,opacity:.55,side:T.DoubleSide}));cs.position.set(-21.96,5,z);cs.rotation.y=Math.PI/2;veil.add(cs)}}
+ tag(veil,"veil");
+
+ /* bronze altar */
+ const altar=new T.Group();altar.position.set(28,0,0);sanct.add(altar);
+ add(altar,box(5,3,5),M.bronze,0,1.5,0);add(altar,box(5.5,.16,5.5),M.bronze,0,1.6,0);
+ add(altar,box(4.3,.25,4.3),mat({color:0x2a1408,emissive:0xff4a10,emissiveIntensity:.85,roughness:1}),0,3,0);
+ [[-2.4,-2.4],[2.4,-2.4],[-2.4,2.4],[2.4,2.4]].forEach(([x,z])=>add(altar,new T.ConeGeometry(.3,1.2,12),M.bronze,x,3.55,z));
+ for(let i=0;i<6;i++)add(altar,cyl(.2,.22,3.4,8),mat({color:0x5a3c20,roughness:.9}),(i-2.5)*.6,3.35+(i%2)*.18,0,{r:[Math.PI/2,0,(i%3-1)*.1]});
+ [-2.9,2.9].forEach(x=>add(altar,cyl(.11,.11,8.6,10),M.wood,x,1.4,0,{r:[Math.PI/2,0,0]}));
+ [[-2.55,-1.8],[-2.55,1.8],[2.55,-1.8],[2.55,1.8]].forEach(([x,z])=>add(altar,new T.TorusGeometry(.2,.05,8,16),M.bronze,x,1.4,z,{r:[0,Math.PI/2,0]}));
+ const flames=[];for(let i=0;i<4;i++){const s=spr(tFlame,[2.2,3.6],(i-1.5)*.9,4.9,(i%2?.5:-.5));altar.add(s);flames.push(s)}
+ const aGlow=spr(tGlow,[9,9],0,5,0,.55);altar.add(aGlow);
+ const aLight=new T.PointLight(0xff7a2a,2.6,28);aLight.position.set(0,5.4,0);altar.add(aLight);
+ tag(altar,"altar");
+
+ /* laver */
+ const laver=new T.Group();laver.position.set(12,0,0);sanct.add(laver);
+ add(laver,cyl(1.6,1.8,.5,40),M.bronze,0,.25,0);add(laver,cyl(.5,.65,1.3,28),M.bronze,0,1.15,0);
+ {const pts=[[0,0],[.5,.02],[1.3,.22],[1.95,.72],[2.15,1.12],[2.2,1.3],[2.06,1.3],[1.96,1.1],[1.72,.86],[1.1,.42],[0,.34]].map(([r,y])=>new T.Vector2(r,y));
+  const b=add(laver,new T.LatheGeometry(pts,48),mat({color:0xc98a4a,metalness:1,roughness:.2,side:T.DoubleSide}),0,1.75,0);
+  add(laver,new T.CircleGeometry(1.86,40),mat({color:0x4380d8,metalness:.3,roughness:.04,transparent:true,opacity:.88}),0,2.62,0,{r:[-Math.PI/2,0,0],c:false})}
+ tag(laver,"laver");
+
+ /* lampstand */
+ const lamp=new T.Group();lamp.position.set(-12,0,4);sanct.add(lamp);
+ add(lamp,cyl(1.1,1.45,.35,32),M.gold,0,.17,0);add(lamp,cyl(.15,.18,4.5,16),M.gold,0,2.5,0);
+ [1.2,2.3,3.4].forEach(y=>add(lamp,new T.SphereGeometry(.3,18,12),M.gold,0,y,0));
+ const lampFlames=[];
+ [[1,2.4],[2,1.9],[3,1.4]].forEach(([r,y0])=>[-1,1].forEach(sg=>{const c=new T.QuadraticBezierCurve3(new T.Vector3(0,y0,0),new T.Vector3(0,y0,sg*r),new T.Vector3(0,4.5,sg*r));add(lamp,new T.TubeGeometry(c,28,.1,10,false),M.gold,0,0,0);
+  add(lamp,new T.SphereGeometry(.2,14,10),M.gold,0,y0+.5*(1),sg*r*.55,{c:false});add(lamp,cyl(.26,.17,.22,16),M.gold,0,4.55,sg*r);const f=spr(tFlame,[.4,.7],0,5.1,sg*r);lamp.add(f);lampFlames.push(f)}));
+ add(lamp,cyl(.26,.17,.22,16),M.gold,0,4.65,0);{const f=spr(tFlame,[.45,.78],0,5.2,0);lamp.add(f);lampFlames.push(f)}
+ const lLight=new T.PointLight(0xffc468,1.7,30);lLight.position.set(0,5.6,0);lamp.add(lLight);
+ const lGlow=spr(tGlow,[7,7],0,5.2,0,.45);lamp.add(lGlow);
+ tag(lamp,"lamp");
+
+ /* table of showbread */
+ const table=new T.Group();table.position.set(-12,0,-4);sanct.add(table);
+ add(table,box(2.1,.12,1.1),M.gold,0,1.5,0);add(table,box(2.3,.08,1.3),M.gold,0,1.38,0);
+ [[-.95,-.45],[.95,-.45],[-.95,.45],[.95,.45]].forEach(([x,z])=>add(table,box(.1,1.4,.1),M.gold,x,.7,z));
+ const bread=mat({color:0xd49a52,roughness:.85});
+ [-.5,.5].forEach(x=>{for(let i=0;i<6;i++)add(table,box(.72,.1,.46),bread,x,1.62+i*.105,0,{r:[0,(i%2?.07:-.05),0]});add(table,cyl(.1,.1,.08,10),mat({color:0xf4efe2,roughness:.6}),x,1.62+6*.105+.04,0)});
+ tag(table,"table");
+
+ /* altar of incense */
+ const inc=new T.Group();inc.position.set(-19.5,0,0);sanct.add(inc);
+ add(inc,box(1,2,1),M.gold,0,1,0);add(inc,box(1.25,.1,1.25),M.gold,0,2.05,0);
+ [[-.5,-.5],[.5,-.5],[-.5,.5],[.5,.5]].forEach(([x,z])=>add(inc,new T.ConeGeometry(.1,.4,10),M.gold,x,2.3,z));
+ add(inc,new T.SphereGeometry(.28,14,10),mat({color:0x331206,emissive:0xff5a14,emissiveIntensity:1.1}),0,2.2,0,{c:false});
+ const smoke=[];for(let i=0;i<7;i++){const s=spr(tSmoke,[1.4,1.4],0,2.4,0,.7);s.userData.p=i/7;inc.add(s);smoke.push(s)}
+ const iLight=new T.PointLight(0xff8a3a,.7,10);iLight.position.set(0,2.6,0);inc.add(iLight);
+ tag(inc,"incense");
+
+ /* the ark and the mercy seat */
+ const ark=new T.Group();ark.position.set(-27,0,0);sanct.add(ark);
+ add(ark,box(1.5,1.5,2.5),M.gold,0,.75,0);add(ark,box(1.62,.1,2.62),M.gold,0,1.5,0);add(ark,box(1.6,.08,2.6),M.gold,0,.04,0);
+ [[-.8,-1],[-.8,1],[.8,-1],[.8,1]].forEach(([x,z])=>add(ark,new T.TorusGeometry(.14,.045,8,16),M.gold,x,.3,z,{r:[0,Math.PI/2,0]}));
+ [-.92,.92].forEach(x=>add(ark,cyl(.07,.07,3.8,10),M.gold,x,.3,0,{r:[Math.PI/2,0,0]}));
+ tag(ark,"ark");
+ const mercy=new T.Group();mercy.position.set(-27,1.62,0);sanct.add(mercy);
+ add(mercy,box(1.5,.14,2.5),M.gold,0,.02,0,{});
+ const cher=(side)=>{const g=new T.Group();g.position.set(0,.1,side*.95);
+  add(g,cyl(.18,.3,.95,16),M.gold,0,.5,0);add(g,new T.SphereGeometry(.2,16,12),M.gold,0,1.12,0);
+  const dir=-side;
+  for(const sx of[-1,1])for(let i=0;i<8;i++){const a=(14+i*10.5)*D2R,L=1.35-i*.045;const f=new T.Mesh(new T.PlaneGeometry(.2,L),M.goldBoth);f.geometry.translate(0,L/2,0);f.rotation.x=dir*(Math.PI/2-a);f.position.set(sx*(.26+i*.012),.86+i*.01,0);f.rotation.order="XYZ";f.castShadow=true;g.add(f)}
+  return g};
+ mercy.add(cher(-1),cher(1));
+ const aGlow2=spr(tGlow,[6.5,6.5],0,1.2,0,.7);mercy.add(aGlow2);
+ const arkLight=new T.PointLight(0xffd27a,1.5,18);arkLight.position.set(-27,3,0);sanct.add(arkLight);
+ tag(mercy,"mercy");
+
+ /* pillar of fire over the tent */
+ const pillar=new T.Group();pillar.position.set(-17,0,0);sanct.add(pillar);
+ const pm1=new T.MeshBasicMaterial({map:tPillar,transparent:true,opacity:.26,blending:T.AdditiveBlending,depthWrite:false,side:T.DoubleSide,fog:false});
+ const col1=new T.Mesh(new T.CylinderGeometry(2.6,6,70,28,1,true),pm1);col1.position.y=45;pillar.add(col1);
+ const col2=new T.Mesh(new T.CylinderGeometry(1,2.6,70,20,1,true),pm1);col2.position.y=45;pillar.add(col2);
+ const pBase=spr(tGlow,[16,16],0,12,0,.5);pillar.add(pBase);
+ const nE=260,eP=new Float32Array(nE*3),eS=new Float32Array(nE);for(let i=0;i<nE;i++){eP[i*3]=(rnd()-.5)*14;eP[i*3+1]=rnd()*60;eP[i*3+2]=(rnd()-.5)*14;eS[i]=.04+rnd()*.1}
+ const eG=new T.BufferGeometry();eG.setAttribute("position",new T.BufferAttribute(eP,3));
+ const embers=new T.Points(eG,new T.PointsMaterial({map:tGlow,color:0xffc060,size:1.4,transparent:true,blending:T.AdditiveBlending,depthWrite:false,fog:false}));embers.position.y=10;pillar.add(embers);
+ tag(col1,"pillar");tag(col2,"pillar");
+
+ sanct.traverse(o=>{if(o.isMesh||o.isSprite){}});
+
+ /* groups hidden when the tent is opened */
+ const cutList=[roofOut,roofIn,southIn,southOut,screen];
+
+ const S={T,renderer,canvas,scene,camera,sanct,cutList,flames,lampFlames,smoke,embers,eP,eS,col1,col2,pBase,aGlow,aGlow2,fireLight,aLight,lLight,arkLight,
+  off:0,offy:0,cam:{t:new T.Vector3(...OVERVIEW.t),d:OVERVIEW.d,az:OVERVIEW.az*D2R,el:OVERVIEW.el*D2R},tw:null,cut:false,idleAt:0,running:false,w:0,h:0,last:0};
+ return S;
+}
+
+/* ---------- camera ---------- */
+function applyCam(){
+ const {camera,cam}=G,ce=Math.cos(cam.el);
+ camera.position.set(cam.t.x+cam.d*ce*Math.cos(cam.az),cam.t.y+cam.d*Math.sin(cam.el),cam.t.z+cam.d*ce*Math.sin(cam.az));
+ camera.lookAt(cam.t);
+}
+function setCut(on){if(!G)return;G.cut=on;G.pBase.visible=!on;G.cutList.forEach(o=>{o.visible=!on});const b=document.getElementById("t-cut");if(b)b.setAttribute("aria-pressed",on)}
+function fly(to,dur,done){
+ if(!G){done&&done();return}
+ const c=G.cam;G.tw={t0:performance.now(),dur,done,
+  f:{t:c.t.clone(),d:c.d,az:c.az,el:c.el},
+  g:{t:new G.T.Vector3(...to.t),d:to.d,az:to.az,el:to.el}};
+}
+function stepTween(now){
+ const tw=G.tw;if(!tw)return;
+ const k=Math.min(1,(now-tw.t0)/tw.dur),e=ease(k),c=G.cam;
+ c.t.lerpVectors(tw.f.t,tw.g.t,e);
+ c.d=tw.f.d*Math.pow(tw.g.d/tw.f.d,e);
+ c.az=angLerp(tw.f.az,tw.g.az,e);c.el=tw.f.el+(tw.g.el-tw.f.el)*e;
+ if(k>=1){G.tw=null;tw.done&&tw.done()}
+}
+
+/* ---------- dive in / back out ---------- */
+function setActiveChip(id){document.querySelectorAll(".chip3").forEach(b=>b.classList.toggle("on",b.dataset.spot===id))}
+function dive(id){
+ const s=SP.find(x=>x.id===id);if(!s)return;
+ CUR=s;MODE="diving";setActiveChip(id);
+ const st=document.getElementById("stage");if(st)st.classList.add("diving");st&&st.classList.remove("focus");
+ const fx=document.getElementById("divefx");if(fx){fx.classList.remove("go");void fx.offsetWidth;fx.classList.add("go")}
+ closePanel(true);
+ if(G){G.idleAt=performance.now()+1e9;setCut(s.cut);fly(camOf(s),2000,()=>{MODE="focus";openPanel(s)})}
+ else{MODE="focus";openPanel(s)}
+}
+function overview(){
+ CUR=null;MODE="overview";setActiveChip(null);closePanel();
+ const st=document.getElementById("stage");if(st){st.classList.remove("focus","diving")}
+ if(G){setCut(false);G.idleAt=performance.now()+2500;fly({t:OVERVIEW.t,d:OVERVIEW.d,az:OVERVIEW.az*D2R,el:OVERVIEW.el*D2R},1900)}
+}
+function openPanel(s){
+ const st=document.getElementById("stage"),p=document.getElementById("panel");if(!p)return;
+ st.classList.remove("diving");st.classList.add("focus");
+ p.innerHTML=panelHTML(s);p.scrollTop=0;p.classList.add("open");
+ p.querySelectorAll("details").forEach((d,i)=>{d.open=i===0});
+}
+function closePanel(quiet){const p=document.getElementById("panel");if(p)p.classList.remove("open")}
+function nextSpot(d){const i=SP.findIndex(x=>x.id===(CUR||{}).id);const n=SP[(i+d+SP.length)%SP.length];dive(n.id)}
+function panelHTML(s){
+ const te=LANG==="te",i=SP.indexOf(s);
+ const sec=(k,title,body)=>`<details class="acc2"><summary>${title}</summary><div class="b">${body}</div></details>`;
+ return `<div class="p-head"><div class="p-num">${s.n}<small>/${SP.length}</small></div>
+   <div><div class="kicker">${esc(s.ref)}</div><h3>${esc(te?s.te:s.en)}</h3><div class="te-sub">${esc(te?s.en:s.te)}</div></div>
+   <button class="x" data-act="close" aria-label="Close">×</button></div>
+  <p class="p-sum">${esc(te?s.teS:s.sum)}</p>
+  ${te?`<p class="p-sum2">${esc(s.sum)}</p>`:`<p class="p-sum2 tel">${esc(s.teS)}</p>`}
+  <div class="gallery" id="gallery">${VIEWKEYS.map(([k,l])=>`<button class="vw" data-view="${k}"><span class="im">${THUMBS[s.id]&&THUMBS[s.id][k]?`<img src="${THUMBS[s.id][k]}" alt="${esc(s.en)}, ${l.toLowerCase()} view">`:""}</span><em>${l}</em></button>`).join("")}</div>
+  <dl class="pf">${s.facts.map(([a,b])=>`<div><dt>${esc(a)}</dt><dd>${esc(b)}</dd></div>`).join("")}</dl>
+  ${sec("what","What the Bible describes",`<p>${esc(s.what)}</p>`)}
+  ${sec("how","How it was used",`<p>${esc(s.how)}</p>`)}
+  ${sec("meaning","What it teaches",`<p>${esc(s.meaning)}</p>`)}
+  ${sec("christ","Seeing Christ",`<p>${esc(s.christ)}</p>`)}
+  ${sec("today","For believers today",`<p>${esc(s.today)}</p>`)}
+  <div class="vs"><div class="kicker">Key verses</div>${s.verses.map(v=>`<span class="ref">${esc(v)}</span>`).join("")}</div>
+  <div class="p-nav"><button data-act="prev">‹ ${esc(SP[(i+SP.length-1)%SP.length].en.replace(/^The /,""))}</button><button data-act="next">${esc(SP[(i+1)%SP.length].en.replace(/^The /,""))} ›</button></div>
+  <div class="p-links"><button class="chip gold" data-go="topic-${s.topic}">${LANG==="te"?"అంశం":"Study topic"} ${s.topic} →</button><button class="chip" data-act="close">${te?"మొత్తం చూడు":"Back to full view"}</button></div>
+  <p class="p-note">“What the Bible describes” follows the text. Lines marked “Traditional reading” are Christian interpretation.</p>`;
+}
+
+/* ---------- mount into the page ---------- */
+let RAF=0;
+function unmount3D(){if(G){G.running=false;cancelAnimationFrame(RAF)}}
+function mount3D(){
+ unmount3D();
+ const wrap=document.getElementById("stage-canvas");if(!wrap)return;
+ const g=ensure3D();
+ MODE="overview";CUR=null;
+ // markers
+ const mk=document.getElementById("markers");
+ mk.innerHTML=SP.map(s=>`<button class="mk${s.cut?" in":""}" data-spot="${s.id}" aria-label="${s.n}. ${esc(s.en)}"><i>${s.n}</i><span>${esc(LANG==="te"?s.te.split(" · ")[0]:s.en)}</span></button>`).join("");
+ const mkEls=[...mk.children];
+ const tc=document.getElementById("t-cut");
+ if(!g){document.getElementById("stage").classList.add("nogl");tc&&(tc.hidden=true);document.getElementById("t-reset").hidden=true;return}
+ wrap.appendChild(g.canvas);
+ const resize=()=>{const w=wrap.clientWidth,h=wrap.clientHeight;if(!w||!h||(w===g.w&&h===g.h))return;g.w=w;g.h=h;g.renderer.setSize(w,h,false);g.camera.aspect=w/h;g.camera.updateProjectionMatrix();g.camera.fov=w<700?58:46;g.camera.updateProjectionMatrix()};
+ new ResizeObserver(resize).observe(wrap);resize();
+ setCut(false);g.tw=null;g.idleAt=0;
+ const cm=g.cam;Object.assign(cm,{d:OVERVIEW.d,az:OVERVIEW.az*D2R,el:OVERVIEW.el*D2R});cm.t.set(...OVERVIEW.t);
+ // pointer handling
+ const cv=g.canvas;const ptrs=new Map();let down=null,pinch=0;
+ cv.style.touchAction="none";
+ cv.onpointerdown=e=>{cv.setPointerCapture(e.pointerId);ptrs.set(e.pointerId,[e.clientX,e.clientY]);down={x:e.clientX,y:e.clientY,t:performance.now(),moved:0};if(ptrs.size===2){const [a,b]=[...ptrs.values()];pinch=Math.hypot(a[0]-b[0],a[1]-b[1])}g.idleAt=performance.now()+4000};
+ cv.onpointermove=e=>{
+  if(ptrs.has(e.pointerId)){const p=ptrs.get(e.pointerId),dx=e.clientX-p[0],dy=e.clientY-p[1];ptrs.set(e.pointerId,[e.clientX,e.clientY]);
+   if(ptrs.size===2){const [a,b]=[...ptrs.values()],dd=Math.hypot(a[0]-b[0],a[1]-b[1]);if(pinch)cm.d=Math.min(230,Math.max(3,cm.d*pinch/dd));pinch=dd;g.tw=null}
+   else if(down){down.moved+=Math.abs(dx)+Math.abs(dy);if(down.moved>6){g.tw=null;cm.az-=dx*.005;cm.el=Math.min(86*D2R,Math.max(2*D2R,cm.el+dy*.005))}}
+   g.idleAt=performance.now()+4000;
+  }else hover(e)};
+ cv.onpointerup=e=>{ptrs.delete(e.pointerId);pinch=0;if(down&&down.moved<=6&&performance.now()-down.t<600){const id=pickAt(e);if(id&&id!==(CUR||{}).id&&MODE!=="diving")dive(id)}down=null};
+ cv.onpointercancel=e=>{ptrs.delete(e.pointerId);down=null};
+ cv.onwheel=e=>{e.preventDefault();cm.d=Math.min(230,Math.max(3,cm.d*Math.exp(e.deltaY*.0012)));g.tw=null;g.idleAt=performance.now()+4000};
+ const ray=new g.T.Raycaster(),ndc=new g.T.Vector2();
+ function pickAt(e){const r=cv.getBoundingClientRect();ndc.set(((e.clientX-r.left)/r.width)*2-1,-((e.clientY-r.top)/r.height)*2+1);ray.setFromCamera(ndc,g.camera);
+  for(const h of ray.intersectObjects(g.sanct.children,true)){let o=h.object,ok=true;while(o){if(o.visible===false){ok=false;break}o=o.parent}if(!ok)continue;if(h.object.isSprite)continue;const id=h.object.userData.spot;if(id)return id}return null}
+ let hoverT=0;function hover(e){const n=performance.now();if(n-hoverT<80)return;hoverT=n;cv.style.cursor=pickAt(e)?"pointer":"grab"}
+ // loop
+ const vis=new IntersectionObserver(en=>{g.running=en[0].isIntersecting&&!document.hidden;if(g.running){cancelAnimationFrame(RAF);RAF=requestAnimationFrame(loop)}});vis.observe(wrap);
+ g.running=true;g.last=performance.now();
+ const v3=new g.T.Vector3();
+ function loop(now){
+  if(!g.running)return;RAF=requestAnimationFrame(loop);
+  const dt=Math.min(.05,(now-g.last)/1000);g.last=now;
+  stepTween(now);
+  if(MODE==="overview"&&!g.tw&&now>g.idleAt)cm.az+=dt*.045;
+  applyCam();
+  {const nr=g.w<=900,tx=!nr?(MODE==="overview"?-.17:MODE==="focus"?.13:0):0,ty=nr?(MODE==="overview"?-.08:MODE==="focus"?.2:0):0,k=Math.min(1,dt*3);g.off+=(tx-g.off)*k;g.offy+=(ty-g.offy)*k;g.camera.setViewOffset(g.w,g.h,g.off*g.w,g.offy*g.h,g.w,g.h)}
+  const t=now/1000;
+  // fire, light and smoke
+  g.fireLight.intensity=2.3+Math.sin(t*3.1)*.25+Math.sin(t*7.3)*.15;
+  g.col1.scale.set(1+Math.sin(t*1.7)*.04,1,1+Math.cos(t*1.3)*.04);g.col2.scale.set(1+Math.sin(t*2.3)*.07,1,1+Math.cos(t*2.1)*.07);g.col2.rotation.y=t*.15;
+  g.pBase.material.opacity=.5+Math.sin(t*2)*.06;
+  g.flames.forEach((f,i)=>{const k=1+Math.sin(t*9+i*1.7)*.12+Math.sin(t*5.3+i)*.08;f.scale.set(2.2*k*(1-(i%2)*.15),3.6*k,1)});
+  g.aLight.intensity=2.4+Math.sin(t*11)*.35+Math.sin(t*6.1)*.25;
+  g.lampFlames.forEach((f,i)=>{const k=1+Math.sin(t*8+i*2.1)*.1;f.scale.set(.4*k,.7*k,1)});
+  g.lLight.intensity=1.6+Math.sin(t*5)*.12;g.arkLight.intensity=1.4+Math.sin(t*1.6)*.25;g.aGlow2.material.opacity=.62+Math.sin(t*1.6)*.12;
+  g.smoke.forEach(s=>{const p=((t*.12+s.userData.p)%1);s.position.set(Math.sin(p*7+s.userData.p*9)*.25*p*3,2.4+p*6,0);s.scale.setScalar(.8+p*3);s.material.opacity=.55*(1-p)});
+  const ep=g.eP;for(let i=0;i<ep.length/3;i++){ep[i*3+1]+=g.eS[i]*60*dt;ep[i*3]+=Math.sin(t+i)*dt*.8;if(ep[i*3+1]>60){ep[i*3+1]=0;ep[i*3]=(Math.random()-.5)*14}}g.embers.geometry.attributes.position.needsUpdate=true;
+  g.renderer.render(g.scene,g.camera);
+  // markers
+  const showM=MODE==="overview",w=g.w,h=g.h;
+  mkEls.forEach((el,i)=>{const s=SP[i];
+   let vis2=showM&&(!s.cut||g.cut||s.id==="holy");
+   if(vis2){v3.set(...s.mark).project(g.camera);vis2=v3.z<1&&Math.abs(v3.x)<1.05&&Math.abs(v3.y)<1.05;if(vis2)el.style.transform=`translate(${((v3.x*.5+.5)*w).toFixed(1)}px,${((-v3.y*.5+.5)*h).toFixed(1)}px)`}
+   el.classList.toggle("off",!vis2)});
+ }
+ RAF=requestAnimationFrame(loop);
+ // thumbnails from the model, rendered once in the background
+ if(!g.thumbs){g.thumbs="pending";setTimeout(captureThumbs,1600)}else refreshThumbs();
+}
+
+/* ---------- renders of the 3D model used as pictures across the site ---------- */
+function snap(s,key,W,H){
+ const g=G,c=g.camera,cm=g.cam,keep={t:cm.t.clone(),d:cm.d,az:cm.az,el:cm.el,cut:g.cut,w:g.w,h:g.h,pr:g.renderer.getPixelRatio()};
+ g.renderer.setPixelRatio(1);g.renderer.setSize(W,H,false);c.aspect=W/H;c.clearViewOffset();c.updateProjectionMatrix();
+ const v=key==="overview"?{t:[-5,4,0],d:150,az:30*D2R,el:36*D2R}:viewOf(s,key);setCut(key==="overview"?false:s.cut);
+ cm.t.set(...v.t);cm.d=v.d;cm.az=v.az;cm.el=v.el;applyCam();
+ g.renderer.render(g.scene,c);const url=g.canvas.toDataURL("image/jpeg",.82);
+ cm.t.copy(keep.t);cm.d=keep.d;cm.az=keep.az;cm.el=keep.el;setCut(keep.cut);
+ g.renderer.setPixelRatio(keep.pr);if(keep.w){g.renderer.setSize(keep.w,keep.h,false);c.aspect=keep.w/keep.h;c.updateProjectionMatrix()}applyCam();
+ return url;
+}
+function captureThumbs(){
+ if(!G||window.__noThumbs)return;
+ const jobs=[["overview",null]];SP.forEach(s=>VIEWKEYS.forEach(([k])=>jobs.push([k,s])));
+ const step=()=>{
+  if(!G||!jobs.length){G.thumbs="ready";refreshThumbs();return}
+  if(MODE==="diving"||(G.tw)){setTimeout(step,400);return}
+  const [k,s]=jobs.shift();
+  try{if(k==="overview"){THUMBS._overview=snap({cut:false},"overview",960,540)}else{(THUMBS[s.id]=THUMBS[s.id]||{})[k]=snap(s,k,k==="front"?800:560,k==="front"?450:315)}}catch(e){console.warn(e)}
+  if(k==="overview")refreshThumbs();
+  setTimeout(step,60);
+ };step();
+}
+function refreshThumbs(){
+ const th=document.getElementById("ref-thumb");if(th&&THUMBS._overview&&!REFIMG){th.src=THUMBS._overview;th.hidden=false;const ph=document.getElementById("ref-ph");ph&&(ph.hidden=true)}
+ const gal=document.getElementById("gallery");if(gal&&CUR){gal.querySelectorAll(".vw").forEach(b=>{const u=THUMBS[CUR.id]&&THUMBS[CUR.id][b.dataset.view];const im=b.querySelector(".im");if(u&&!im.firstChild)im.innerHTML=`<img src="${u}" alt="">`})}
+ document.querySelectorAll("img[data-sp]").forEach(im=>{const u=THUMBS[im.dataset.sp]&&THUMBS[im.dataset.sp][im.dataset.v||"front"];if(u&&im.getAttribute("src")!==u){im.src=u;im.closest(".banner")&&im.closest(".banner").classList.add("has")}})
+}
+
+/* ---------- reference diagram (your own image, or a render of the model) ---------- */
+let REFIMG=null;
+(function(){const i=new Image();i.onload=()=>{REFIMG=i.src;document.addEventListener("DOMContentLoaded",()=>{});};i.src="tabernacle-reference.jpg"})();
+function openRef(){
+ const m=document.getElementById("ref-modal"),im=document.getElementById("ref-img"),cap=document.getElementById("ref-cap");
+ const src=REFIMG||THUMBS._overview||"";
+ if(!src&&ensure3D()&&G&&G.thumbs!=="pending"){}
+ im.src=src;im.hidden=!src;cap.textContent=REFIMG?(LANG==="te"?"మూల చిత్రం":"Reference diagram"):(src?(LANG==="te"?"3D నమూనా నుండి చిత్రం":"Picture from the 3D model"):(LANG==="te"?"చిత్రం సిద్ధమవుతోంది…":"Preparing the picture…"));
+ m.hidden=false;document.body.style.overflow="hidden";m.querySelector("button").focus();
+}
+function closeRef(){const m=document.getElementById("ref-modal");m.hidden=true;document.body.style.overflow=""}
+
+/* ---------- which picture goes with which topic or part ---------- */
+function topicSpot(n){
+ const m={1:"tent",2:"tent",3:"ark",4:"mercy",5:"court",6:"court",7:"tent",8:"gate",9:"court",10:"tent",11:"altar",12:"laver",13:"lamp",14:"table",15:"incense",16:"ark",17:"mercy",18:"altar",19:"veil",20:"court",21:"altar",22:"tent",23:"incense",35:"altar",36:"veil",37:"altar",38:"veil",39:"mercy",40:"mercy",41:"tent",42:"altar",43:"holy",44:"veil",45:"veil",46:"veil",47:"tent",48:"tent",49:"pillar",50:"pillar",51:"court",52:"tent",53:"ark",54:"ark",55:"court",56:"pillar",57:"ark",58:"pillar",59:"veil",60:"laver",61:"table",62:"veil",68:"tent",69:"court",70:"holy",71:"court",72:"ark",73:"veil",74:"pillar",75:"pillar",76:"tent",77:"ark",78:"lamp",79:"court",80:"tent"};
+ if(m[n])return m[n];
+ if(n>=24&&n<=29)return "holy";if(n>=30&&n<=34)return "altar";if(n>=63&&n<=67)return "holy";return "tent";
+}
+const PART_SPOT={1:"pillar",2:"court",3:"ark",4:"lamp",5:"holy",6:"altar",7:"mercy",8:"veil",9:"pillar",10:"tent",11:"ark",12:"holy",13:"court",14:"veil",15:"lamp"};
+function bannerHTML(spotId,title,kicker,note){
+ const s=SP.find(x=>x.id===spotId)||SP[5],u=THUMBS[s.id]&&THUMBS[s.id].front||"";
+ return `<div class="banner${u?" has":""}"><img data-sp="${s.id}" data-v="front" ${u?`src="${u}"`:""} alt="${esc(s.en)}, rendered from the 3D model"><div class="bn-over"><div><div class="kicker">${esc(kicker)}</div><div class="bn-title">${esc(title)}</div>${note?`<div class="bn-note">${esc(note)}</div>`:""}</div><button class="chip gold" data-go="3d-${s.id}">${LANG==="te"?"3Dలో చూడండి":"View in 3D"} ${s.n} →</button></div></div>`;
+}
+
+render();
+</script>
+<script src="details.js"></script>
+<script src="details2.js"></script>
+<script src="enhance.js"></script>
+</body></html>

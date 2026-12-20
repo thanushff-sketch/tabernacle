@@ -1,0 +1,4 @@
+To use your own reference picture (the Tabernacle diagram):
+1. Save it as  tabernacle-reference.jpg  in this same folder, next to index.html.
+2. Upload the folder to Netlify again (Deploys tab).
+The round "Diagram" icon and its full-screen view will then show your picture.
